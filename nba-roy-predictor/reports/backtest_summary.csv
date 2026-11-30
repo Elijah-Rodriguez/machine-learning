@@ -1,7 +1,7 @@
 window,model,top1_hit,top3_hit,winner_pred_rank,ndcg_at_5,spearman,mae_share,n_seasons
-all_backtest,xgb_tuned,0.6923,0.9615,1.5385,0.897,0.7052,0.1458,26
-all_backtest,xgb_default,0.6154,0.9231,1.8462,0.8579,0.6628,0.158,26
+all_backtest,xgb_tuned,0.6154,0.9231,1.6154,0.9222,0.7446,0.1403,26
+all_backtest,xgb_default,0.7308,0.9231,1.5385,0.9068,0.7054,0.1467,26
 all_backtest,ppg_leader,0.6154,0.9615,1.6538,0.8546,0.662,,26
-holdout,xgb_tuned,0.8,1.0,1.2,0.8528,0.6224,0.184,5
-holdout,xgb_default,0.4,1.0,1.6,0.7459,0.5455,0.2049,5
+holdout,xgb_tuned,0.8,0.8,1.8,0.866,0.6211,0.1814,5
+holdout,xgb_default,0.8,0.8,1.6,0.8162,0.6048,0.2117,5
 holdout,ppg_leader,0.6,1.0,1.6,0.815,0.559,,5

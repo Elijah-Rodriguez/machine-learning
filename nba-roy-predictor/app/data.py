@@ -8,7 +8,7 @@ import streamlit as st
 from roy import config
 from roy.predict import HISTORY_FILE
 from roy.tracking import RUNS_FILE
-from roy.train import MODEL_CARD_FILE
+from roy.train import CHAMPION_FILE, MODEL_CARD_FILE
 
 
 def _read(path, **kwargs) -> pd.DataFrame:
@@ -40,6 +40,11 @@ def runs() -> pd.DataFrame:
 @st.cache_data
 def model_card() -> dict:
     return json.loads(MODEL_CARD_FILE.read_text()) if MODEL_CARD_FILE.exists() else {}
+
+
+@st.cache_data
+def champion() -> dict:
+    return json.loads(CHAMPION_FILE.read_text()) if CHAMPION_FILE.exists() else {}
 
 
 def clear() -> None:

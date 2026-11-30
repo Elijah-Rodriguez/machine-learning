@@ -16,7 +16,7 @@ Results go to reports/experiments/ and every feature set is logged to reports/ru
 import pandas as pd
 
 from roy import config, plots
-from roy.backfill import build_snapshots, score_snapshots
+from roy.backfill import load_snapshots, score_snapshots
 from roy.evaluate import save_figure
 from roy.features import FEATURE_SETS
 from roy.metrics import add_ranks, season_metrics, summarize
@@ -52,7 +52,7 @@ def main() -> None:
     params = load_best_params()
     tuning_seasons, holdout = split_seasons(stats)
     tuning_stats = stats[stats["season"].isin(tuning_seasons)].reset_index(drop=True)
-    snapshots = build_snapshots(SNAPSHOT_SEASON)
+    snapshots = load_snapshots(SNAPSHOT_SEASON)
 
     summaries, seasons, snapshot_rows, ladders = [], [], [], []
     for name, features in FEATURE_SETS.items():

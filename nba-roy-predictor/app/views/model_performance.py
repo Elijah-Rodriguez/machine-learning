@@ -57,6 +57,16 @@ with tab_monitor:
         )
 
 with tab_model:
+    champion = data.champion()
+    if champion:
+        st.markdown(f"**Production model (champion):** `{champion['feature_set']}` feature set, promoted "
+                    f"{champion.get('promoted_at', '')[:10]}"
+                    + (f" (replaced `{champion['previous']}`)" if champion.get("previous") else ""))
+        with st.expander("Why it was promoted"):
+            st.markdown("A new model replaces the champion only if ladder quality (average of holdout and "
+                        "in-season NDCG@5) improves by at least 0.01 and it picks at least as many holdout winners.")
+            for reason in champion.get("reasons", []):
+                st.markdown(f"- {reason}")
     card = data.model_card()
     left, right = st.columns([3, 2])
     with left:

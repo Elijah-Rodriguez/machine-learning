@@ -21,7 +21,7 @@ from roy import config, plots
 from roy.metrics import add_ranks, season_metrics, score_seasons, summarize
 from roy.predict import HISTORY_FILE
 from roy.tracking import RUNS_FILE, log_run
-from roy.train import DEFAULT_PARAMS, fit_predict, load_best_params, load_stats, split_seasons
+from roy.train import DEFAULT_PARAMS, fit_predict, load_stats, production_params, split_seasons
 
 
 def backtest(stats: pd.DataFrame, params: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -84,7 +84,7 @@ def save_figure(fig, name: str) -> None:
 
 def main() -> None:
     stats = load_stats()
-    params = load_best_params()
+    params = production_params()
     _, holdout = split_seasons(stats)
 
     # 1. walk-forward backtest

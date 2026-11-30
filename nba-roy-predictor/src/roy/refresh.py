@@ -75,7 +75,7 @@ def main() -> int:
     if newly_voted:
         print(f"New ROY voting for {newly_voted}: retraining and re-evaluating")
         stats = train.load_stats()
-        train.train_final(stats, train.load_best_params())
+        train.train_final(stats)
         evaluate.main()
 
     # 4. today's ladder for every season without voting

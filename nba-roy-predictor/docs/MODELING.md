@@ -11,9 +11,28 @@ python -m roy.evaluate         # walk-forward backtest + in-season monitoring ->
 python -m roy.predict          # current season ladder -> data/predictions/
 ```
 
-Every tune/backtest/monitor result is appended to `reports/runs.csv` with the
-git commit and a hash of the dataset, so you can compare any change against
-the last run (`reports/figures/run_history.html`).
+```
+python -m roy.experiment                                   # compare feature sets
+python -m roy.promote --feature-set <name> --dry-run       # champion vs challenger
+python -m roy.promote --feature-set <name>                 # promote if it passes
+mlflow ui --backend-store-uri sqlite:///mlflow.db          # browse runs + model registry
+```
+
+**Tracking.** Every tune / train / backtest / monitor / promotion run is logged to
+MLflow (params, metrics, git commit, data hash, charts and model files as artifacts)
+and appended to `reports/runs.csv`, the committed summary the app reads.
+
+**Data validation.** `roy.validate` checks the rebuilt dataset (pandera schema for
+types and ranges, plus duplicates, rookies per season, team/advanced joins, one
+winner per season, and finished seasons never losing rows). The refresh saves
+nothing unless validation passes.
+
+**Champion/challenger.** `models/champion.json` names the production feature set
+and params. `roy.promote` scores the champion and a challenger on the same holdout
+seasons and in-season snapshots and promotes only if **ladder quality** (average of
+holdout and in-season NDCG@5) improves by at least 0.01 **and** holdout top-1 does
+not drop. A promotion retrains the model, registers it in the MLflow model
+registry (`roy-xgb`, alias `champion`) and re-scores the current ladder.
 
 ## 2. How the data is split
 
@@ -126,5 +145,11 @@ Findings:
   rises from 0.24 to 0.40 predicted share with availability + defense.
 
 Caveats: parameters were tuned for the baseline set, so the new sets may improve
-further with re-tuning; and the holdout is only 5 seasons. The production model
-still uses the baseline set until the champion/challenger check decides.
+further with re-tuning; and the holdout is only 5 seasons.
+
+**Promotion check result:** availability passed (ladder quality 0.665 -> 0.796,
+holdout top-1 unchanged at 0.80) and became the champion; availability + defense
+also passed but scored lower (0.752); defense alone was rejected (0.597). Trade-off
+accepted: holdout top-3 drops from 1.00 to 0.80 (2022 Scottie Barnes ranked #5).
+Next: re-tune parameters for the availability set (XGBoost defaults now beat the
+old tuned params on backtest top-1, 0.73 vs 0.62).

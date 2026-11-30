@@ -14,6 +14,7 @@ Each run records what was run (stage, model, params), what it was run on
 import hashlib
 import json
 import math
+import os
 import subprocess
 from datetime import datetime
 from pathlib import Path
@@ -25,6 +26,8 @@ from roy import config
 RUNS_FILE = config.REPORTS_DIR / "runs.csv"
 MLFLOW_URI = f"sqlite:///{(config.PROJECT_ROOT / 'mlflow.db').as_posix()}"
 MLFLOW_EXPERIMENT = "roy-predictor"
+
+os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")  # quiet MLflow's startup message
 
 try:
     import mlflow

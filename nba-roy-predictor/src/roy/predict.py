@@ -15,9 +15,9 @@ import joblib
 import pandas as pd
 
 from roy import config
-from roy.features import FEATURES, build_features
+from roy.features import build_features
 from roy.metrics import add_ranks
-from roy.train import MODEL_FILE
+from roy.train import MODEL_FILE, production_features
 
 HISTORY_FILE = config.PREDICTIONS_DIR / "history.csv"
 LADDER_COLUMNS = ["season", "as_of", "predicted_rank", "player_id", "player", "team_id", "g", "games_pct",
@@ -32,7 +32,7 @@ def predict_open_seasons(as_of: str) -> list[pd.DataFrame]:
     ladders = []
     for season, season_stats in open_seasons.groupby("season"):
         season_stats = season_stats.copy()
-        season_stats["prediction"] = model.predict(season_stats[FEATURES]).clip(min=0)
+        season_stats["prediction"] = model.predict(season_stats[production_features()]).clip(min=0)
         season_stats["as_of"] = as_of
         ladder = add_ranks(season_stats, "prediction")[LADDER_COLUMNS]
         ladders.append(ladder)

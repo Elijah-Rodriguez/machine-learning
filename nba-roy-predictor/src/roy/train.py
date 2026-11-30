@@ -20,13 +20,15 @@ from sklearn.model_selection import GroupKFold, ParameterSampler
 from xgboost import XGBRegressor
 
 from roy import config
-from roy.features import FEATURES, TARGET, build_features
+from roy.features import FEATURE_SETS, TARGET, build_features
 from roy.metrics import score_seasons, summarize
 from roy.tracking import log_run
 
 BEST_PARAMS_FILE = config.MODELS_DIR / "best_params.json"
 MODEL_FILE = config.MODELS_DIR / "roy_xgb.joblib"
 MODEL_CARD_FILE = config.MODELS_DIR / "model_card.json"
+# which feature set + params are in production; changed only by roy.promote
+CHAMPION_FILE = config.MODELS_DIR / "champion.json"
 
 # XGBoost's own defaults, written out so the baseline is explicit
 DEFAULT_PARAMS = {
@@ -64,13 +66,14 @@ def make_model(params: dict) -> XGBRegressor:
     return XGBRegressor(**params, random_state=config.RANDOM_STATE, n_jobs=-1)
 
 
-def fit_predict(params: dict, train: pd.DataFrame, test: pd.DataFrame, features: list[str] = FEATURES) -> np.ndarray:
+def fit_predict(params: dict, train: pd.DataFrame, test: pd.DataFrame, features: list[str] | None = None) -> np.ndarray:
+    features = features or production_features()
     model = make_model(params)
     model.fit(train[features], train[TARGET])
     return model.predict(test[features])
 
 
-def cross_validate(params: dict, stats: pd.DataFrame, n_splits: int = 5, features: list[str] = FEATURES) -> dict:
+def cross_validate(params: dict, stats: pd.DataFrame, n_splits: int = 5, features: list[str] | None = None) -> dict:
     """Season-grouped CV: each fold holds out whole seasons and scores them as ladders."""
     folds = GroupKFold(n_splits=n_splits)
     fold_scores = []
@@ -102,33 +105,62 @@ def tune(stats: pd.DataFrame, n_iter: int = 40) -> pd.DataFrame:
 
 
 def load_best_params() -> dict:
+    """Latest tuning result (a candidate; production params come from the champion)."""
     if BEST_PARAMS_FILE.exists():
         return json.loads(BEST_PARAMS_FILE.read_text())
     return DEFAULT_PARAMS
 
 
-def train_final(stats: pd.DataFrame, params: dict) -> XGBRegressor:
-    """Fit on every season with finished voting and save the model + a model card."""
+def load_champion() -> dict:
+    """The production model's configuration (feature set + params)."""
+    if CHAMPION_FILE.exists():
+        return json.loads(CHAMPION_FILE.read_text())
+    return {"feature_set": "baseline", "params": load_best_params()}
+
+
+def production_features() -> list[str]:
+    return FEATURE_SETS[load_champion()["feature_set"]]
+
+
+def production_params() -> dict:
+    return load_champion()["params"]
+
+
+def train_final(stats: pd.DataFrame, params: dict | None = None, feature_set: str | None = None) -> XGBRegressor:
+    """Fit on every season with finished voting and save the model + a model card.
+
+    Defaults to the champion's feature set and params.
+    """
+    champion = load_champion()
+    params = params or champion["params"]
+    feature_set = feature_set or champion["feature_set"]
+    features = FEATURE_SETS[feature_set]
+
     train = stats[stats["voting_complete"]]
     model = make_model(params)
-    model.fit(train[FEATURES], train[TARGET])
+    model.fit(train[features], train[TARGET])
 
     config.MODELS_DIR.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, MODEL_FILE)
 
-    importance = pd.Series(model.get_booster().get_score(importance_type="gain")).reindex(FEATURES).fillna(0)
+    importance = pd.Series(model.get_booster().get_score(importance_type="gain")).reindex(features).fillna(0)
     importance.sort_values(ascending=False).rename("gain").to_csv(config.REPORTS_DIR / "feature_importance.csv",
                                                                   index_label="feature")
     card = {
         "trained_at": datetime.now().isoformat(timespec="seconds"),
         "train_seasons": [int(train["season"].min()), int(train["season"].max())],
         "n_rows": len(train),
-        "features": FEATURES,
+        "feature_set": feature_set,
+        "features": features,
         "target": TARGET,
         "params": params,
     }
     MODEL_CARD_FILE.write_text(json.dumps(card, indent=2))
-    print(f"Saved model trained on {card['train_seasons'][0]}-{card['train_seasons'][1]} ({len(train)} rookies)")
+    print(f"Saved model trained on {card['train_seasons'][0]}-{card['train_seasons'][1]} ({len(train)} rookies, "
+          f"{feature_set} features)")
+    log_run("train", feature_set, params, {"n_rows": len(train)},
+            notes=f"seasons {card['train_seasons'][0]}-{card['train_seasons'][1]}",
+            artifacts=[MODEL_CARD_FILE, config.REPORTS_DIR / "feature_importance.csv", MODEL_FILE])
     return model
 
 
@@ -152,7 +184,7 @@ def main(argv=None) -> None:
         metric_cols = ["top1_hit", "top3_hit", "winner_pred_rank", "ndcg_at_5", "spearman", "mae_share"]
         log_run("tune", "xgb_tuned", best["params"], best[metric_cols].to_dict(), notes=f"season-grouped 5-fold CV, {args.n_iter} candidates")
 
-    train_final(stats, load_best_params())
+    train_final(stats)
 
 
 if __name__ == "__main__":

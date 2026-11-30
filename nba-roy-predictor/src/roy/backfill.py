@@ -24,11 +24,11 @@ import requests
 
 from roy import config
 from roy.dataset import build_dataset
-from roy.features import FEATURES, build_features
+from roy.features import build_features
 from roy.metrics import add_ranks
 from roy.parse import parse_advanced, parse_standings, parse_table
 from roy.predict import HISTORY_FILE, LADDER_COLUMNS
-from roy.train import fit_predict, load_best_params, load_stats
+from roy.train import fit_predict, load_stats, production_params
 
 ARCHIVE_DIR = config.HTML_DIR / "archive"
 CDX_URL = "https://web.archive.org/cdx/search/cdx"
@@ -136,12 +136,31 @@ def build_snapshots(season: int) -> list[pd.DataFrame]:
     return snapshots
 
 
-def score_snapshots(snapshots: list[pd.DataFrame], features: list[str] = FEATURES) -> pd.DataFrame:
+SNAPSHOT_FEATURES_FILE = config.PROCESSED_DIR / "snapshots.csv"
+
+
+def load_snapshots(season: int) -> list[pd.DataFrame]:
+    """Saved snapshot feature tables for a season, built from the archive the first time.
+
+    Saving them keeps experiments and the promotion check reproducible offline.
+    """
+    saved = pd.read_csv(SNAPSHOT_FEATURES_FILE) if SNAPSHOT_FEATURES_FILE.exists() else pd.DataFrame()
+    if saved.empty or season not in set(saved["season"]):
+        snapshots = build_snapshots(season)
+        others = saved[saved["season"] != season] if not saved.empty else saved
+        pd.concat([others, *snapshots], ignore_index=True).to_csv(SNAPSHOT_FEATURES_FILE, index=False)
+        return snapshots
+    season_rows = saved[saved["season"] == season]
+    return [snapshot.reset_index(drop=True) for _, snapshot in season_rows.groupby("as_of")]
+
+
+def score_snapshots(snapshots: list[pd.DataFrame], features: list[str] | None = None,
+                    params: dict | None = None) -> pd.DataFrame:
     """Ladders for each snapshot from a model trained only on seasons before the snapshot's season."""
     season = int(snapshots[0]["season"].iloc[0])
     stats = load_stats()
     train = stats[stats["voting_complete"] & (stats["season"] < season)]
-    params = load_best_params()
+    params = params or production_params()
 
     ladders = []
     for snapshot in snapshots:
@@ -152,7 +171,7 @@ def score_snapshots(snapshots: list[pd.DataFrame], features: list[str] = FEATURE
 
 
 def backfill(season: int) -> pd.DataFrame:
-    ladders = score_snapshots(build_snapshots(season))
+    ladders = score_snapshots(load_snapshots(season))
     for as_of, ladder in ladders.groupby("as_of"):
         print(f"  {as_of}: #1 {ladder['player'].iloc[0]}")
     return ladders
