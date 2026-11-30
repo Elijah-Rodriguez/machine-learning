@@ -8,7 +8,6 @@ DATA_DIR = PROJECT_ROOT / "data"
 HTML_DIR = DATA_DIR / "html"            # raw scraped pages (gitignored)
 RAW_DIR = DATA_DIR / "raw"              # tables parsed straight from HTML
 PROCESSED_DIR = DATA_DIR / "processed"  # cleaned, merged modeling dataset
-REFERENCE_DIR = DATA_DIR / "reference"  # hand-maintained lookup tables
 MODELS_DIR = PROJECT_ROOT / "models"
 REPORTS_DIR = PROJECT_ROOT / "reports"
 
