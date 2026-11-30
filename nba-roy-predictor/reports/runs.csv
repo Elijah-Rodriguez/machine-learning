@@ -16,3 +16,22 @@ run_id,stage,model,git_commit,data_hash,metric_top1_hit,metric_top3_hit,metric_w
 20261130-151858,refresh,xgb_tuned,5cfb424-dirty,01c8b82dd7,,,,,,,{},new voting: [2026]; top pick: {2027: 'Yaxel Lendeborg'},,5.0
 20261130-151958,refresh,xgb_tuned,5cfb424-dirty,01c8b82dd7,,,,,,,{},new voting: none; top pick: {2027: 'Yaxel Lendeborg'},,2.0
 20261130-160515,refresh,xgb_tuned,fd09deb-dirty,01c8b82dd7,,,,,,,{},new voting: none; top pick: {2027: 'Yaxel Lendeborg'},,2.0
+20261130-164552,backtest_all_backtest,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.6923,0.9615,1.5385,0.897,0.7052,0.1458,"{""colsample_bytree"": 0.6326, ""learning_rate"": 0.0229, ""max_depth"": 6, ""min_child_weight"": 5, ""n_estimators"": 300, ""objective"": ""reg:squarederror"", ""reg_lambda"": 3.8871, ""subsample"": 0.8011}",,26.0,
+20261130-164552,backtest_all_backtest,xgb_default,a85ba2d-dirty,01c8b82dd7,0.6154,0.9231,1.8462,0.8579,0.6628,0.158,"{""learning_rate"": 0.3, ""max_depth"": 6, ""n_estimators"": 100, ""objective"": ""reg:squarederror""}",,26.0,
+20261130-164552,backtest_all_backtest,ppg_leader,a85ba2d-dirty,01c8b82dd7,0.6154,0.9615,1.6538,0.8546,0.662,,{},,26.0,
+20261130-164552,backtest_holdout,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.8,1.0,1.2,0.8528,0.6224,0.184,"{""colsample_bytree"": 0.6326, ""learning_rate"": 0.0229, ""max_depth"": 6, ""min_child_weight"": 5, ""n_estimators"": 300, ""objective"": ""reg:squarederror"", ""reg_lambda"": 3.8871, ""subsample"": 0.8011}",,5.0,
+20261130-164552,backtest_holdout,xgb_default,a85ba2d-dirty,01c8b82dd7,0.4,1.0,1.6,0.7459,0.5455,0.2049,"{""learning_rate"": 0.3, ""max_depth"": 6, ""n_estimators"": 100, ""objective"": ""reg:squarederror""}",,5.0,
+20261130-164552,backtest_holdout,ppg_leader,a85ba2d-dirty,01c8b82dd7,0.6,1.0,1.6,0.815,0.559,,{},,5.0,
+20261130-164552,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.0,0.0,,0.24327051664718513,-0.02395252523826518,,{},season 2025 snapshot as of 2024-11-14,,
+20261130-164552,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.0,0.0,,0.2623380492376926,0.16766767666785626,,{},season 2025 snapshot as of 2024-12-02,,
+20261130-164552,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.0,1.0,,0.6706510186530471,0.3592878785739777,,{},season 2025 snapshot as of 2024-12-11,,
+20261130-164552,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.0,1.0,,0.517611546951914,0.26347777762091695,,{},season 2025 snapshot as of 2024-12-20,,
+20261130-164552,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.0,1.0,,0.517611546951914,0.2515015150017844,,{},season 2025 snapshot as of 2024-12-27,,
+20261130-164552,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.0,0.0,,0.2693680953203056,-0.02395252523826518,,{},season 2025 snapshot as of 2025-01-09,,
+20261130-164552,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.0,1.0,,0.5169999867517457,0.2515015150017844,,{},season 2025 snapshot as of 2025-02-06,,
+20261130-164552,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.0,1.0,,0.43047902110035835,0.4071929290505081,,{},season 2025 snapshot as of 2025-02-15,,
+20261130-164552,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.0,1.0,,0.34310939471136426,0.27545404024004955,,{},season 2025 snapshot as of 2025-02-22,,
+20261130-164552,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.0,1.0,,0.5784764997331419,0.29940656547831473,,{},season 2025 snapshot as of 2025-03-20,,
+20261130-164552,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,0.0,1.0,,0.5580421971946019,0.34731161595484505,,{},season 2025 snapshot as of 2025-04-01,,
+20261130-164553,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,1.0,1.0,,0.8294986408236412,0.45509797952703834,,{},season 2025 snapshot as of 2025-04-14,,
+20261130-164553,monitor,xgb_tuned,a85ba2d-dirty,01c8b82dd7,1.0,1.0,,0.9970122908632315,0.8999999999999998,,{},season 2026 snapshot as of 2026-02-27,,

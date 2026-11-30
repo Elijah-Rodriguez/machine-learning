@@ -3,6 +3,7 @@ import streamlit as st
 
 import data
 from roy import plots
+from roy.labels import METRICS, label
 
 st.title("📈 Model Performance")
 
@@ -20,10 +21,9 @@ holdout = summary[summary["window"] == "holdout"].set_index("model")
 st.subheader(f"Holdout seasons {holdout_label}")
 st.caption("These seasons were never used for tuning. Each one is predicted by a model trained only on earlier seasons.")
 col1, col2, col3, col4 = st.columns(4)
-for col, metric, label in [(col1, "top1_hit", "Top-1 hit rate"), (col2, "top3_hit", "Top-3 hit rate"),
-                           (col3, "ndcg_at_5", "NDCG@5"), (col4, "spearman", "Spearman")]:
+for col, metric in zip([col1, col2, col3, col4], ["top1_hit", "top3_hit", "ndcg_at_5", "spearman"]):
     tuned, baseline = holdout.loc["xgb_tuned", metric], holdout.loc["ppg_leader", metric]
-    col.metric(label, f"{tuned:.2f}", f"{tuned - baseline:+.2f} vs PPG baseline")
+    col.metric(label(metric), f"{tuned:.2f}", f"{tuned - baseline:+.2f} vs PPG baseline", help=METRICS[metric][1])
 
 tab_backtest, tab_monitor, tab_model, tab_runs = st.tabs(["Backtest", "In-season monitoring", "Model", "Run history"])
 
@@ -41,10 +41,20 @@ with tab_monitor:
     if snapshot_scores.empty:
         st.info("No scored snapshots yet: they appear after a season's voting is published.")
     else:
-        st.dataframe(snapshot_scores[["season", "as_of", "predicted_winner", "actual_winner", "winner_pred_rank",
-                                      "ndcg_at_5", "spearman"]], hide_index=True, width="stretch")
-        if snapshot_scores["as_of"].nunique() > 1:
-            st.plotly_chart(plots.snapshot_accuracy(snapshot_scores), width="stretch")
+        st.plotly_chart(plots.snapshot_accuracy(snapshot_scores), width="stretch")
+        st.dataframe(
+            snapshot_scores[["season", "as_of", "predicted_winner", "actual_winner", "winner_pred_rank", "ndcg_at_5", "spearman"]],
+            hide_index=True, width="stretch",
+            column_config={
+                "season": st.column_config.NumberColumn("Season", format="%d"),
+                "as_of": "Snapshot date",
+                "predicted_winner": "Model's #1",
+                "actual_winner": "Actual winner",
+                "winner_pred_rank": st.column_config.NumberColumn("Winner's rank", help=METRICS["winner_pred_rank"][1]),
+                "ndcg_at_5": st.column_config.NumberColumn("NDCG@5", format="%.3f", help=METRICS["ndcg_at_5"][1]),
+                "spearman": st.column_config.NumberColumn("Spearman", format="%.2f", help=METRICS["spearman"][1]),
+            },
+        )
 
 with tab_model:
     card = data.model_card()
@@ -68,6 +78,6 @@ with tab_runs:
     else:
         metric_cols = [c for c in runs.columns if c.startswith("metric_")]
         metric = st.selectbox("Metric", metric_cols, index=metric_cols.index("metric_ndcg_at_5") if "metric_ndcg_at_5" in metric_cols else 0,
-                              format_func=lambda c: c.removeprefix("metric_"))
+                              format_func=label)
         st.plotly_chart(plots.run_history(runs, metric), width="stretch")
         st.dataframe(runs.sort_values("run_id", ascending=False), hide_index=True, width="stretch")

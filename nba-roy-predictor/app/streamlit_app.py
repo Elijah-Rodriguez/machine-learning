@@ -14,11 +14,18 @@ from roy import refresh
 
 st.set_page_config(page_title="ROY Predictor", page_icon="🏀", layout="wide")
 
-pages = st.navigation([
+# Past seasons (predicted vs actual ladder for every backtest season) is built
+# but hidden for now; set this to True to add it back to the navigation.
+SHOW_PAST_SEASONS = False
+
+page_list = [
     st.Page("views/current_ladder.py", title="Current ladder", icon="🏆", default=True),
-    st.Page("views/past_seasons.py", title="Past seasons", icon="📅"),
     st.Page("views/model_performance.py", title="Model performance", icon="📈"),
-])
+    st.Page("views/glossary.py", title="Glossary", icon="📖"),
+]
+if SHOW_PAST_SEASONS:
+    page_list.insert(1, st.Page("views/past_seasons.py", title="Past seasons", icon="📅"))
+pages = st.navigation(page_list)
 
 # sidebar: data freshness and the manual refresh trigger
 with st.sidebar:

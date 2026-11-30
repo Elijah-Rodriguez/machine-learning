@@ -51,7 +51,7 @@ st.dataframe(
     width="stretch",
     column_config={
         "predicted_rank": st.column_config.NumberColumn("Rank", format="%d"),
-        "change": st.column_config.NumberColumn("▲▼", help="Places moved since the previous snapshot", format="%+d"),
+        "change": st.column_config.NumberColumn("Move", help="Places moved since the previous snapshot", format="%+d"),
         "player": "Player",
         "team_id": "Team",
         "g": st.column_config.NumberColumn("G", format="%d"),
@@ -63,7 +63,8 @@ st.dataframe(
     },
 )
 st.caption("Predicted share estimates each rookie's share of the ROY vote from per-game stats, efficiency "
-           "and team record. Since 2003, voting shares across all rookies add up to about 1.8.")
+           "and team record. Since 2003, voting shares across all rookies add up to about 1.8. "
+           "See the **Glossary** page for what each column means.")
 
 # week-by-week movement of today's top 5
 if len(snapshots) > 1:

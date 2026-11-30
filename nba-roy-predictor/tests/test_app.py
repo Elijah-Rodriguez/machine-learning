@@ -10,7 +10,7 @@ APP_DIR = Path(__file__).resolve().parents[1] / "app"
 sys.path.insert(0, str(APP_DIR))
 
 
-@pytest.mark.parametrize("page", [None, "views/past_seasons.py", "views/model_performance.py"])
+@pytest.mark.parametrize("page", [None, "views/model_performance.py", "views/glossary.py"])
 def test_page_renders(page):
     at = AppTest.from_file(str(APP_DIR / "streamlit_app.py"), default_timeout=60)
     at.run()
