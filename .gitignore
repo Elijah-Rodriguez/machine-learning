@@ -18,3 +18,6 @@ nba-roy-predictor/data/html/
 
 # Trained model binaries (regenerate with `python -m roy.train`)
 nba-roy-predictor/models/*.joblib
+
+# Refresh logs
+nba-roy-predictor/logs/

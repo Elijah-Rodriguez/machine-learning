@@ -39,8 +39,11 @@ def cache_path(kind: str, season: int, html_dir: Path = config.HTML_DIR) -> Path
     return html_dir / kind / FILENAMES[kind].format(season=season)
 
 
-def fetch(kind: str, season: int, scraper=None, force: bool = False) -> Path:
-    """Download one page unless it is already cached. Returns the cache path."""
+def fetch(kind: str, season: int, scraper=None, force: bool = False) -> Path | None:
+    """Download one page unless it is already cached.
+
+    Returns the cache path, or None if the page doesn't exist yet (404).
+    """
     path = cache_path(kind, season)
     if path.exists() and not force:
         return path
@@ -50,9 +53,8 @@ def fetch(kind: str, season: int, scraper=None, force: bool = False) -> Path:
     if "Just a moment" in response.text or response.status_code == 429:
         raise BlockedError(f"Blocked while fetching {kind} {season} (HTTP {response.status_code})")
     if response.status_code == 404:
-        # Normal for award pages before voting is announced.
-        print(f"  {kind} {season}: not published yet (404)")
-        return path
+        # normal for award pages before the voting is announced
+        return None
     response.raise_for_status()
 
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -62,19 +64,27 @@ def fetch(kind: str, season: int, scraper=None, force: bool = False) -> Path:
     return path
 
 
-def fetch_many(kinds: list[str], seasons: list[int], force: bool = False,
-               min_delay: float = 4.0, max_delay: float = 8.0) -> None:
+def fetch_many(pages: list[tuple[str, int]], force: bool = False,
+               min_delay: float = 4.0, max_delay: float = 8.0) -> list[tuple[str, int]]:
+    """Download (kind, season) pages with a random pause between requests.
+
+    Returns the pages that were actually downloaded.
+    """
     scraper = cloudscraper.create_scraper()
-    first = True
-    for season in seasons:
-        for kind in kinds:
-            if cache_path(kind, season).exists() and not force:
-                continue
-            if not first:
-                time.sleep(random.uniform(min_delay, max_delay))
-            first = False
-            fetch(kind, season, scraper=scraper, force=True)
+    downloaded = []
+    requests_made = 0
+    for kind, season in pages:
+        if cache_path(kind, season).exists() and not force:
+            continue
+        if requests_made > 0:
+            time.sleep(random.uniform(min_delay, max_delay))
+        requests_made += 1
+        if fetch(kind, season, scraper=scraper, force=True) is None:
+            print(f"  {kind} {season}: not published yet (404)")
+        else:
             print(f"  fetched {kind} {season}")
+            downloaded.append((kind, season))
+    return downloaded
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -83,7 +93,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--kinds", nargs="+", choices=list(URLS), default=list(URLS))
     parser.add_argument("--force", action="store_true", help="re-download pages that are already cached")
     args = parser.parse_args(argv)
-    fetch_many(args.kinds, args.seasons, force=args.force)
+    fetch_many([(kind, season) for season in args.seasons for kind in args.kinds], force=args.force)
 
 
 if __name__ == "__main__":
