@@ -21,3 +21,8 @@ nba-roy-predictor/models/*.joblib
 
 # Refresh logs
 nba-roy-predictor/logs/
+
+# MLflow tracking store and artifacts (local; reports/runs.csv is the committed summary)
+nba-roy-predictor/mlflow.db
+nba-roy-predictor/mlruns/
+nba-roy-predictor/mlartifacts/

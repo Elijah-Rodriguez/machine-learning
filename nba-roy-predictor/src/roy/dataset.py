@@ -11,6 +11,7 @@ from __future__ import annotations
 import pandas as pd
 
 from roy import config
+from roy.validate import validate
 
 ID_COLUMNS = ["player_id", "player", "season", "team_id", "debut"]
 
@@ -71,18 +72,31 @@ def build_dataset(rookies: pd.DataFrame, votes: pd.DataFrame, standings: pd.Data
     return df.sort_values(["season", "award_share", "pts"], ascending=[True, False, False]).reset_index(drop=True)
 
 
-def main() -> None:
-    rookies = pd.read_csv(config.RAW_DIR / "rookies.csv")
-    votes = pd.read_csv(config.RAW_DIR / "roy.csv")
-    standings = pd.read_csv(config.RAW_DIR / "standings.csv")
-    advanced_file = config.RAW_DIR / "advanced.csv"
-    advanced = pd.read_csv(advanced_file) if advanced_file.exists() else None
+def build_from_raw(raw: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Processed dataset from the parsed tables returned by roy.parse.build_raw (or read from data/raw)."""
+    return build_dataset(raw["rookies"], raw["roy"], raw["standings"], raw.get("advanced"))
 
-    df = build_dataset(rookies, votes, standings, advanced)
+
+def load_raw() -> dict[str, pd.DataFrame]:
+    return {path.stem: pd.read_csv(path) for path in config.RAW_DIR.glob("*.csv")}
+
+
+def load_processed() -> pd.DataFrame | None:
+    path = config.PROCESSED_DIR / "rookies.csv"
+    return pd.read_csv(path) if path.exists() else None
+
+
+def save(df: pd.DataFrame) -> None:
     config.PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     out = config.PROCESSED_DIR / "rookies.csv"
     df.to_csv(out, index=False)
     print(f"{len(df)} rookie seasons, {df['won_roy'].sum()} ROY winners -> {out.relative_to(config.PROJECT_ROOT)}")
+
+
+def main() -> None:
+    df = build_from_raw(load_raw())
+    validate(df, previous=load_processed())
+    save(df)
 
 
 if __name__ == "__main__":

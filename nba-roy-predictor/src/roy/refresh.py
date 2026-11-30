@@ -22,6 +22,7 @@ import pandas as pd
 from roy import config, dataset, evaluate, parse, predict, train
 from roy.scrape import BlockedError, fetch_many
 from roy.tracking import log_run
+from roy.validate import DataValidationError, validate
 
 
 def load_processed() -> pd.DataFrame:
@@ -57,12 +58,19 @@ def main() -> int:
         print(f"Stopped: {error}. Existing data was left unchanged; try again later.")
         return 1
 
-    # 2. rebuild raw tables and the processed dataset
-    parse.main()
-    dataset.main()
+    # 2. rebuild the tables in memory and validate them before anything is saved
+    raw = parse.build_raw()
+    after = dataset.build_from_raw(raw)
+    try:
+        validate(after, previous=before)
+    except DataValidationError as error:
+        print(f"Stopped: {error}\nExisting data was left unchanged.")
+        log_run("refresh", "xgb_tuned", {}, {"pages_downloaded": len(downloaded)}, notes="failed data validation")
+        return 2
+    parse.save_raw(raw)
+    dataset.save(after)
 
     # 3. retrain when new voting results arrived
-    after = load_processed()
     newly_voted = sorted(set(after.loc[after["voting_complete"], "season"]) - voted_before)
     if newly_voted:
         print(f"New ROY voting for {newly_voted}: retraining and re-evaluating")

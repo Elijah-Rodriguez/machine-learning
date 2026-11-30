@@ -20,11 +20,13 @@ dependencies = [
     "lxml>=5.0",
     "html5lib>=1.1",
     "cloudscraper>=1.2.71",
+    "pandera>=0.20",
 ]
 
 [project.optional-dependencies]
 app = ["streamlit>=1.40", "plotly>=5.20"]
 dev = ["pytest>=8.0"]
+mlops = ["mlflow>=2.15"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

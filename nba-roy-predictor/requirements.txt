@@ -13,3 +13,5 @@ cloudscraper==1.2.71
 streamlit==1.67.0
 plotly==7.2.0
 pytest==9.2.0
+mlflow==3.18.0
+pandera==0.36.0

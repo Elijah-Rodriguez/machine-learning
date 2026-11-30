@@ -158,16 +158,24 @@ def parse_cached(kind: str, seasons: list[int], html_dir: Path = config.HTML_DIR
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 
 
-def main() -> None:
-    """Rebuild data/raw/*.csv from the cached HTML pages."""
+def build_raw() -> dict[str, pd.DataFrame]:
+    """Parse every cached page into one table per page type (nothing is written)."""
     seasons = list(range(config.FIRST_SEASON, config.CURRENT_SEASON + 1))
+    return {kind: parse_cached(kind, seasons) for kind in PARSERS}
+
+
+def save_raw(raw: dict[str, pd.DataFrame]) -> None:
     config.RAW_DIR.mkdir(parents=True, exist_ok=True)
-    for kind in PARSERS:
-        df = parse_cached(kind, seasons)
+    for kind, df in raw.items():
         out = config.RAW_DIR / f"{kind}.csv"
         df.to_csv(out, index=False)
         n_seasons = df["season"].nunique() if not df.empty else 0
         print(f"{kind:>9}: {len(df):>5} rows across {n_seasons} seasons -> {out.relative_to(config.PROJECT_ROOT)}")
+
+
+def main() -> None:
+    """Rebuild data/raw/*.csv from the cached HTML pages."""
+    save_raw(build_raw())
 
 
 if __name__ == "__main__":
