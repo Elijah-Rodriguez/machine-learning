@@ -1,0 +1,100 @@
+# Modeling, Tuning and Evaluation Guide
+
+How the ROY model is trained, tuned and evaluated, what went wrong in the
+original notebook, and which experiments are most likely to improve it.
+
+## 1. Workflow
+
+```
+python -m roy.train --tune     # random search (season-grouped CV) -> models/best_params.json, final model
+python -m roy.evaluate         # walk-forward backtest + in-season monitoring -> reports/
+python -m roy.predict          # current season ladder -> data/predictions/
+```
+
+Every tune/backtest/monitor result is appended to `reports/runs.csv` with the
+git commit and a hash of the dataset, so you can compare any change against
+the last run (`reports/figures/run_history.html`).
+
+## 2. How the data is split
+
+| Seasons | Used for | Why |
+|---|---|---|
+| 1980-2020 | Tuning (5-fold CV, folds split **by season**) | A season is one ranking problem. Splitting rookies from the same season across folds leaks the season-relative features. |
+| 2021-2025 | Holdout, never seen during tuning | The honest score. Report this number. |
+| 2001-2025 | Walk-forward backtest | Each season is predicted by a model trained only on earlier seasons, the same way the live model is used. |
+
+Seasons 2001-2020 of the backtest were also used for tuning, so their scores are
+slightly optimistic. That's why the holdout window is reported separately.
+
+## 3. Metrics
+
+Ranking the right player first matters more than the exact vote share, so
+the main metrics are ranking metrics computed per season and then averaged:
+
+| Metric | Question it answers |
+|---|---|
+| `top1_hit` | Did the predicted #1 win? |
+| `top3_hit` | Was the winner in the predicted top 3? |
+| `winner_pred_rank` | Where did the model rank the winner? (lower is better) |
+| `ndcg_at_5` | How good is the predicted top 5, weighted by real vote share? **Used to pick tuning parameters**, because it changes smoothly while top-1 jumps in steps of 1/n_seasons. |
+| `spearman` | Does the predicted order of vote-getters match the real order? |
+| `mae_share` | How far off are the predicted shares for vote-getters? |
+
+With only 5 holdout seasons, one season moves top-1 by 0.20. Read the
+holdout numbers alongside the 25-season backtest, not in isolation.
+
+## 4. What was wrong with the original tuning
+
+| Problem | Effect | Fix |
+|---|---|---|
+| `GridSearchCV(scoring='accuracy')` on a regressor | Every candidate scored `nan`; the "best" params were just the first grid point | Custom season-grouped CV scored with ranking metrics |
+| `boosting_type='dart'` | LightGBM argument; XGBoost ignored it (DART was never on) | Only real `XGBRegressor` arguments in the search space |
+| `XGBRegressor(**best_params)` | Dropped `objective='reg:squaredlogerror'` from the tuned model | Objective is part of the searched params and saved with them |
+| Default KFold over rows | Same season in train and validation | `GroupKFold` by season |
+| `MinMaxScaler` fit on all data | Test seasons leaked into scaling (and trees don't need scaling) | Removed |
+| PPG/MPG cutoffs computed from all seasons | Leakage | Removed; the model sees every rookie |
+| Season totals as features | Mid-season rookies looked like bench players | Per-game, percentage and within-season relative features only |
+| Accented names joined by name | Dončić 2019 etc. trained with 0 vote share | Join on Basketball-Reference player IDs |
+
+## 5. Tuning guidance for this dataset
+
+The data is small (~3,500 rookie seasons, ~260 with votes) and the target is
+mostly zeros. That favors **shallow, heavily regularized trees with many
+small steps**:
+
+| Parameter | Search range | Guidance |
+|---|---|---|
+| `learning_rate` + `n_estimators` | 0.01-0.3, 100-800 | Tune together; lower rate needs more trees. Next step: fix the rate (~0.03) and pick trees with early stopping on a validation season block. |
+| `max_depth` | 2-6 | The interactions that matter (scoring × team record × games played) are shallow. Deep trees memorize individual seasons. |
+| `min_child_weight` | 1-10 | Higher = a leaf needs more evidence. Important here because only a few rows per season have votes. |
+| `subsample`, `colsample_bytree` | 0.6-1, 0.5-1 | Row/feature sampling; reduces variance on small data. |
+| `reg_lambda` | 0.1-10 | L2 on leaf weights; shrinks extreme predictions. |
+| `objective` | squared vs squared-log error | Keep searching it rather than assuming one. |
+
+Process: run a wide random search (40 candidates), look at
+`reports/figures/tuning_results.html` to see which ranges score well, then
+narrow the ranges and search again. Check the gain against XGBoost defaults
+and the PPG baseline, not just the absolute score.
+
+## 6. Next experiments, most promising first
+
+1. **Account for the 2003 ballot change.** Before 2003 each voter named one
+   rookie, so a season's shares sum to 1.0; since 2003 voters rank three (5-3-1 points)
+   and shares sum to 1.8. The target means different things in the two eras.
+   Try training on `award_share / season total`, or only on 2003+, and compare
+   in the run log.
+2. **Learning to rank.** The real task is ordering players within a season.
+   `XGBRanker(objective="rank:pairwise")` with `qid=season` optimizes that
+   directly. Compare its NDCG@5 against the regressor.
+3. **Games played.** In 2025 the model ranked Jared McCain #2 on per-game
+   numbers from ~23 games; voters penalize short seasons. Try a
+   `games_pct * pts_per_g` interaction, or a monotone constraint
+   (`monotone_constraints`) so more games and more points can only help.
+4. **Rescale predicted shares per season.** Predictions shrink toward zero
+   (2025: Castle predicted 0.36, actual 0.96). Scaling each season's predictions
+   to sum to the known total (1.8) improves `mae_share` without changing ranks.
+5. **New signal.** Draft position (No. 1 picks get early hype) and
+   team record improvement vs. the previous season are both scrapeable
+   and not in the data yet.
+6. **Seed variance.** Re-run tuning with 3 random seeds; if the best score
+   moves more than the gap between candidates, the "best" params are noise.
