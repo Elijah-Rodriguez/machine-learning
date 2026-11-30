@@ -1,0 +1,15 @@
+# Pinned versions the project was last tested with (Python 3.11).
+# For a looser install, use: pip install -e ".[app,dev]"
+pandas==3.1.2
+numpy==2.4.6
+scikit-learn==1.9.1
+xgboost==3.2.0
+scipy==1.17.1
+joblib==1.6.0
+beautifulsoup4==4.15.0
+lxml==6.2.1
+html5lib==1.1
+cloudscraper==1.2.71
+streamlit==1.67.0
+plotly==7.2.0
+pytest==9.2.0

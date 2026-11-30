@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large scraped HTML cache (regenerate with `python -m roy.scrape`)
+nba-roy-predictor/data/html/
+
+# Trained model binaries (regenerate with `python -m roy.train`)
+nba-roy-predictor/models/*.joblib

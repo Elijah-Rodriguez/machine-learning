@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roy-predictor"
+version = "2.0.0"
+description = "Predict NBA Rookie of the Year vote share from rookie and team stats."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Elijah Rodriguez" }]
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "xgboost>=2.1",
+    "scipy>=1.12",
+    "joblib>=1.4",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "html5lib>=1.1",
+    "cloudscraper>=1.2.71",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40", "plotly>=5.20"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

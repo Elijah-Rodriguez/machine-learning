@@ -65,7 +65,7 @@ I chose the XGB Regressor model for this project. Linear regression models made 
  ```
 These were the 10 players that the model distributed the most shares to, the top player would be considered the choice for Rookie of the Year:
 
-![Baseline Predictions](images/Baseline_predictions.png)
+![Baseline Predictions](docs/images/Baseline_predictions.png)
 
 During the voting process for the 2023-2024 season, Victor Wembanyama was the clear favorite to win for the majority of the year. This is mainly attributed to breakout performances throughout the year and incoming hype as the next generational prospect for the league. Chet Holmgren, who had missed the previous season due to a season-ending injury during the pre-season, was considered a runner-up for the majority of the year. It is extremely interesting that by only looking at player statistics, the model chose Chet Holmgren to win Rookie of the Year. With hindisght, we know that Victor Wembanyama did end up winning the award, so this model definitely needed tuning to accurately predict Wembanyama as the Rookie of the Year before applying the model to test the 2024-2025 season.
 
@@ -77,11 +77,11 @@ max_depths = [4, 7, 10]
  ```
 These lists were applied to the GridSearchCV library along with adding the ```boosting_type='dart'``` parameter and a cross validation value of 5 to the regressor model. After allowing the grid search to run, it returned a list of the best parameters, which I saved to a variable while I evaluated the newly tuned model. The parameters were loaded onto a new instance of the XGB Regressor model and I fit the same data as the baseline to view any improvements. These were the 10 players the model chose:
 
-![Tuned Predictions](images/Tuned_predictions.png)
+![Tuned Predictions](docs/images/Tuned_predictions.png)
 
 The model now correctly chose Victor Wembanyama as the Rookie of the Year and is validated by the boolean column I created earlier. I then wanted to view a graph of feature importance to see what exactly the model considered the most important factors for selecting the Rookie of the Year.
 
-![Feature Importance](images/feature_importance.png)
+![Feature Importance](docs/images/feature_importance.png)
 
 The top 5 most important features according to the tuned model were:
 1. The ratio between total points and the league average among rookies for a given year (PTS_Ratio).
@@ -95,7 +95,7 @@ Interestingly, the team that a player was one was not considered important at al
 ## Predicting the 2024-2025 Rookie of the Year
 With no clear dominant force to win the award like last season, it makes the choice more difficult but more fun as the ladder can change weekly based on the performances by rookies and during an injury-riddled season. These were the 10 players the tuned regression model chose:
 
-![Final Predictions](images/final_predictions.png)
+![Final Predictions](docs/images/final_predictions.png)
 
 The player data was scraped as of 1/31/2025. The model at this time has chosen San Antonio guard Stephon Castle to be the 2024-2025 NBA Rookie of the Year! Stephon Castle is averaging 11.9PPG, 2.6RPG, 3.5APG, and shooting 40.4% from the field. In his last 10 games, Castle has been averaging 15.1PPG, 2.6RPG, 3.3APG, and a 44.3 FG%.
 
