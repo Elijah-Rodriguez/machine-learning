@@ -64,19 +64,19 @@ def make_model(params: dict) -> XGBRegressor:
     return XGBRegressor(**params, random_state=config.RANDOM_STATE, n_jobs=-1)
 
 
-def fit_predict(params: dict, train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
+def fit_predict(params: dict, train: pd.DataFrame, test: pd.DataFrame, features: list[str] = FEATURES) -> np.ndarray:
     model = make_model(params)
-    model.fit(train[FEATURES], train[TARGET])
-    return model.predict(test[FEATURES])
+    model.fit(train[features], train[TARGET])
+    return model.predict(test[features])
 
 
-def cross_validate(params: dict, stats: pd.DataFrame, n_splits: int = 5) -> dict:
+def cross_validate(params: dict, stats: pd.DataFrame, n_splits: int = 5, features: list[str] = FEATURES) -> dict:
     """Season-grouped CV: each fold holds out whole seasons and scores them as ladders."""
     folds = GroupKFold(n_splits=n_splits)
     fold_scores = []
     for train_idx, valid_idx in folds.split(stats, groups=stats["season"]):
         train, valid = stats.iloc[train_idx], stats.iloc[valid_idx].copy()
-        valid["prediction"] = fit_predict(params, train, valid)
+        valid["prediction"] = fit_predict(params, train, valid, features)
         fold_scores.append(score_seasons(valid, "prediction"))
     return summarize(pd.concat(fold_scores))
 

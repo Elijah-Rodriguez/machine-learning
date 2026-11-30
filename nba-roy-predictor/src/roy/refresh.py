@@ -30,12 +30,12 @@ def load_processed() -> pd.DataFrame:
 
 def pages_to_refresh(stats: pd.DataFrame) -> list[tuple[str, int]]:
     """Pages that can have changed since the last run."""
-    pages = [("rookies", config.CURRENT_SEASON), ("standings", config.CURRENT_SEASON)]
+    pages = [("rookies", config.CURRENT_SEASON), ("standings", config.CURRENT_SEASON), ("advanced", config.CURRENT_SEASON)]
 
     # earlier seasons that finished but whose ROY voting we don't have yet
     waiting = sorted(set(stats.loc[~stats["voting_complete"], "season"]) - {config.CURRENT_SEASON})
     for season in waiting:
-        pages += [("rookies", season), ("standings", season), ("roy", season)]
+        pages += [("rookies", season), ("standings", season), ("advanced", season), ("roy", season)]
 
     # the current season's award page once the regular season is over (April-September)
     if date.today().month in range(4, 10):

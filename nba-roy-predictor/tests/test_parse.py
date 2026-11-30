@@ -1,6 +1,6 @@
 import pytest
 
-from roy.parse import fix_mojibake, parse_roy_votes, parse_rookies, parse_standings, parse_table
+from roy.parse import fix_mojibake, parse_advanced, parse_roy_votes, parse_rookies, parse_standings, parse_table
 
 
 @pytest.mark.parametrize("garbled, expected", [
@@ -97,3 +97,24 @@ def test_parse_roy_votes():
     df = parse_roy_votes(ROY_HTML, season=2025)
     row = df.iloc[0]
     assert (row["player_id"], row["team_id"], row["award_share"]) == ("castlst01", "SAS", ".964")
+
+
+ADVANCED_HTML = """
+<table id="advanced"><tbody>
+  <tr><th data-stat="ranker">1</th>
+    <td data-stat="name_display"><a href="/players/b/beekmre01.html">Reece Beekman</a></td>
+    <td data-stat="team_name_abbr">2TM</td><td data-stat="mp">300</td><td data-stat="dbpm">1.2</td>
+    <td data-stat="dws">0.5</td><td data-stat="stl_pct">2.5</td><td data-stat="blk_pct">0.8</td><td data-stat="drb_pct">11.0</td></tr>
+  <tr><th data-stat="ranker">1</th>
+    <td data-stat="name_display"><a href="/players/b/beekmre01.html">Reece Beekman</a></td>
+    <td data-stat="team_name_abbr">GSW</td><td data-stat="mp">20</td><td data-stat="dbpm">-3.0</td>
+    <td data-stat="dws">0.0</td><td data-stat="stl_pct">0.0</td><td data-stat="blk_pct">0.0</td><td data-stat="drb_pct">5.0</td></tr>
+</tbody></table>
+"""
+
+
+def test_parse_advanced_keeps_combined_row_for_traded_players():
+    df = parse_advanced(ADVANCED_HTML, season=2025)
+    assert len(df) == 1
+    row = df.iloc[0]
+    assert (row["player_id"], row["adv_mp"], row["dbpm"]) == ("beekmre01", "300", "1.2")

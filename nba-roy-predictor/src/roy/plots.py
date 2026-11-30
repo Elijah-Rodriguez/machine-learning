@@ -124,3 +124,50 @@ def snapshot_accuracy(snapshot_scores: pd.DataFrame) -> go.Figure:
     fig.update_xaxes(matches=None, type="category", title=None)
     fig.update_yaxes(range=[scores["winner_pred_rank"].max() + 0.5, 0.5], dtick=1)
     return fig
+
+
+EXPERIMENT_LABELS = {"baseline": "Baseline", "availability": "+ Availability", "defense": "+ Defense",
+                     "availability_defense": "+ Availability + Defense"}
+
+
+def experiment_metrics(summary: pd.DataFrame) -> go.Figure:
+    """Holdout and in-season metrics for each feature set."""
+    metrics = {"holdout_top1_hit": "Holdout top-1", "holdout_ndcg_at_5": "Holdout NDCG@5",
+               "backtest_top1_hit": "Backtest top-1", "backtest_ndcg_at_5": "Backtest NDCG@5",
+               "snapshots_top1_hit": "2024-25 weeks with winner #1"}
+    long = summary.melt(id_vars="feature_set", value_vars=list(metrics), var_name="metric", value_name="score")
+    long["metric"] = long["metric"].map(metrics)
+    long["feature_set"] = long["feature_set"].map(EXPERIMENT_LABELS)
+    fig = px.bar(long, x="metric", y="score", color="feature_set", barmode="group", text_auto=".2f",
+                 template=TEMPLATE, title="Feature set comparison (same tuned parameters)")
+    fig.update_layout(yaxis_range=[0, 1.05], xaxis_title=None, yaxis_title=None, legend_title=None)
+    return fig
+
+
+def experiment_snapshots(snapshot_scores: pd.DataFrame) -> go.Figure:
+    """Where the eventual winner ranked on each 2024-25 snapshot, per feature set."""
+    df = snapshot_scores.assign(feature_set=snapshot_scores["feature_set"].map(EXPERIMENT_LABELS),
+                                as_of=pd.to_datetime(snapshot_scores["as_of"]).dt.strftime("%b %d"))
+    fig = px.line(df, x="as_of", y="winner_pred_rank", color="feature_set", markers=True,
+                  hover_data={"predicted_winner": True, "ndcg_at_5": ":.3f"},
+                  labels={"as_of": "Snapshot date", "winner_pred_rank": "Winner's predicted rank",
+                          "predicted_winner": "Model's #1", "ndcg_at_5": "NDCG@5", "feature_set": "Feature set"},
+                  template=TEMPLATE, title="2024-25 in-season: where Stephon Castle (winner) ranked each week")
+    fig.update_xaxes(type="category")
+    fig.update_yaxes(range=[df["winner_pred_rank"].max() + 0.5, 0.5], dtick=1)
+    fig.update_layout(legend_title=None)
+    return fig
+
+
+def experiment_ladder(ladders: pd.DataFrame, top_n: int = 8) -> go.Figure:
+    """Current-season predicted share by feature set, for players in any set's top N."""
+    players = ladders.loc[ladders["predicted_rank"] <= top_n, "player"].unique()
+    df = ladders[ladders["player"].isin(players)].assign(feature_set=ladders["feature_set"].map(EXPERIMENT_LABELS))
+    order = df[df["feature_set"] == "Baseline"].sort_values("prediction", ascending=False)["player"].tolist()
+    fig = px.bar(df, x="prediction", y="player", color="feature_set", barmode="group", orientation="h",
+                 category_orders={"player": order}, hover_data=["predicted_rank", "g", "pts_per_g"],
+                 labels={"prediction": "Predicted share", "player": "", "predicted_rank": "Rank", "g": "G",
+                         "pts_per_g": "PPG", "feature_set": "Feature set"},
+                 template=TEMPLATE, title="2026-27 ladder: predicted share by feature set", height=600)
+    fig.update_layout(legend_title=None)
+    return fig

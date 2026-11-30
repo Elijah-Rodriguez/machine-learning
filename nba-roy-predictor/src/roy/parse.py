@@ -114,10 +114,32 @@ def parse_standings(html: str, season: int) -> pd.DataFrame:
     return df
 
 
+ADVANCED_COLUMNS = {"mp": "adv_mp", "dbpm": "dbpm", "dws": "dws", "stl_pct": "stl_pct", "blk_pct": "blk_pct",
+                    "drb_pct": "drb_pct"}
+
+
+def parse_advanced(html: str, season: int) -> pd.DataFrame:
+    """Advanced stats for every player that season (defensive columns only).
+
+    Traded players have a combined row (e.g. "2TM") listed before their
+    per-team rows; that combined row is the one kept.
+    """
+    df = parse_table(html, "advanced")
+    if df.empty:  # pages from before BBRef's late-2024 redesign use a different table id
+        df = parse_table(html, "advanced_stats")
+    if df.empty:
+        return df
+    df = df.drop_duplicates("player_id", keep="first")
+    df = df[["player_id", *ADVANCED_COLUMNS]].rename(columns=ADVANCED_COLUMNS)
+    df["season"] = season
+    return df
+
+
 PARSERS = {
     "rookies": parse_rookies,
     "roy": parse_roy_votes,
     "standings": parse_standings,
+    "advanced": parse_advanced,
 }
 
 

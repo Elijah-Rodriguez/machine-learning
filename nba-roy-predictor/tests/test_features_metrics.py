@@ -47,3 +47,11 @@ def test_season_metrics_miss_and_hit(season):
     perfect = season_metrics(season, "prediction")
     assert perfect["top1_hit"] and perfect["ndcg_at_5"] == pytest.approx(1)
     assert perfect["mae_share"] == pytest.approx(0)
+
+
+def test_points_per_team_game_penalizes_missed_games(season):
+    stats = build_features(season).set_index("player")
+    # B scores more per game (25 vs 20) but played 40 of 82 games
+    assert stats.loc["B", "pts_rank"] == 1
+    assert stats.loc["B", "pts_per_team_g"] == pytest.approx(1000 / 82)
+    assert stats.loc["A", "pts_per_team_g_rank"] == 1

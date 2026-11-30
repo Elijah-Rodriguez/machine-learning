@@ -1,0 +1,5 @@
+feature_set,n_features,cv_ndcg_at_5,cv_top1_hit,holdout_top1_hit,holdout_top3_hit,holdout_winner_pred_rank,holdout_ndcg_at_5,holdout_spearman,holdout_mae_share,backtest_top1_hit,backtest_top3_hit,backtest_winner_pred_rank,backtest_ndcg_at_5,backtest_spearman,backtest_mae_share,snapshots_top1_hit,snapshots_winner_rank,snapshots_ndcg_at_5,2027_top_pick
+baseline,26,0.9255,0.6905,0.8,1.0,1.2,0.8528,0.6224,0.184,0.6923,0.9615,1.5385,0.897,0.7052,0.1458,0.08333333333333333,3.5,0.478121376173076,Yaxel Lendeborg
+availability,27,0.9326,0.619,0.8,0.8,1.8,0.866,0.6211,0.1814,0.6154,0.9231,1.6154,0.9222,0.7446,0.1403,0.5,2.5833333333333335,0.7261154575738954,Yaxel Lendeborg
+defense,31,0.9298,0.7143,0.8,1.0,1.2,0.8279,0.6033,0.1876,0.6154,0.9615,1.6538,0.8775,0.7117,0.1436,0.0,4.083333333333333,0.3660801099930812,Yaxel Lendeborg
+availability_defense,32,0.9269,0.6429,0.8,0.8,1.8,0.8594,0.6067,0.1745,0.6923,0.9231,1.5385,0.9249,0.7351,0.1365,0.5,2.6666666666666665,0.6436306987665287,Yaxel Lendeborg

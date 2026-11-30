@@ -44,9 +44,21 @@ def clean_votes(votes: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def build_dataset(rookies: pd.DataFrame, votes: pd.DataFrame, standings: pd.DataFrame) -> pd.DataFrame:
+def clean_advanced(advanced: pd.DataFrame) -> pd.DataFrame:
+    df = advanced.copy()
+    stat_cols = ["adv_mp", "dbpm", "dws", "stl_pct", "blk_pct", "drb_pct"]
+    df[stat_cols] = df[stat_cols].apply(pd.to_numeric, errors="coerce")
+    # defensive win shares per 48 minutes, so it doesn't grow with time on court
+    df["dws_per_48"] = df["dws"] * 48 / df["adv_mp"]
+    return df.drop(columns=["adv_mp"])
+
+
+def build_dataset(rookies: pd.DataFrame, votes: pd.DataFrame, standings: pd.DataFrame,
+                  advanced: pd.DataFrame | None = None) -> pd.DataFrame:
     df = clean_rookies(rookies)
     df = df.merge(clean_standings(standings), on=["team_id", "season"], how="left", validate="many_to_one")
+    if advanced is not None and not advanced.empty:
+        df = df.merge(clean_advanced(advanced), on=["player_id", "season"], how="left", validate="one_to_one")
     df = df.merge(clean_votes(votes), on=["player_id", "season"], how="left", validate="one_to_one")
 
     voted_seasons = set(votes["season"].unique())
@@ -63,8 +75,10 @@ def main() -> None:
     rookies = pd.read_csv(config.RAW_DIR / "rookies.csv")
     votes = pd.read_csv(config.RAW_DIR / "roy.csv")
     standings = pd.read_csv(config.RAW_DIR / "standings.csv")
+    advanced_file = config.RAW_DIR / "advanced.csv"
+    advanced = pd.read_csv(advanced_file) if advanced_file.exists() else None
 
-    df = build_dataset(rookies, votes, standings)
+    df = build_dataset(rookies, votes, standings, advanced)
     config.PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     out = config.PROCESSED_DIR / "rookies.csv"
     df.to_csv(out, index=False)

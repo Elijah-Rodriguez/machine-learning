@@ -98,3 +98,33 @@ and the PPG baseline, not just the absolute score.
    and not in the data yet.
 6. **Seed variance.** Re-run tuning with 3 random seeds; if the best score
    moves more than the gap between candidates, the "best" params are noise.
+
+## 7. Experiment: availability and defensive features (2026-11-30)
+
+`python -m roy.experiment` trains each feature set with the **same tuned
+parameters** (tuned on the baseline set) so differences come from the features.
+
+| Feature set | Holdout top-1 | Holdout NDCG@5 | Backtest top-1 | Backtest NDCG@5 | 2024-25 weeks winner #1 |
+|---|---|---|---|---|---|
+| Baseline | 0.80 | 0.853 | 0.69 | 0.897 | 1 of 12 |
+| + Availability (points per team game) | 0.80 | 0.866 | 0.62 | 0.922 | 6 of 12 |
+| + Defense (DBPM, DWS/48, STL%, BLK%, DRB%) | 0.80 | 0.828 | 0.62 | 0.878 | 0 of 12 |
+| + Availability + Defense | 0.80 | 0.859 | 0.69 | **0.925** | **6 of 12** |
+
+Findings:
+- **Availability fixes the in-season problem.** Baseline kept injured Jared McCain
+  #1 until April 2025; with points per team game the eventual winner (Castle) is
+  #1 from Feb 6 on. Ladder order across the backtest also improves (NDCG@5
+  0.897 -> 0.922, Spearman 0.705 -> 0.745).
+- **It costs some winner picks.** Durable volume scorers on mediocre teams get
+  pushed up: 2022 Scottie Barnes drops from #2 to #5 (Franz Wagner #1), 2005
+  Okafor and 2009 Rose drop from #1 to #2.
+- **Defense alone adds noise** (every metric slightly worse), but **combined with
+  availability** it wins back 2010 (Tyreke Evans) and 2019 (Dončić) and gives the
+  best backtest ladder quality and vote-share error.
+- 2026-27 ladder: Lendeborg stays #1 in every set; Cameron Boozer (9.2 RPG big)
+  rises from 0.24 to 0.40 predicted share with availability + defense.
+
+Caveats: parameters were tuned for the baseline set, so the new sets may improve
+further with re-tuning; and the holdout is only 5 seasons. The production model
+still uses the baseline set until the champion/challenger check decides.

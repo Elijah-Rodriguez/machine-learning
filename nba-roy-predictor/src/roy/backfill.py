@@ -26,7 +26,7 @@ from roy import config
 from roy.dataset import build_dataset
 from roy.features import FEATURES, build_features
 from roy.metrics import add_ranks
-from roy.parse import parse_standings, parse_table
+from roy.parse import parse_advanced, parse_standings, parse_table
 from roy.predict import HISTORY_FILE, LADDER_COLUMNS
 from roy.train import fit_predict, load_best_params, load_stats
 
@@ -35,6 +35,7 @@ CDX_URL = "https://web.archive.org/cdx/search/cdx"
 PAGES = {
     "totals": "www.basketball-reference.com/leagues/NBA_{season}_totals.html",
     "standings": "www.basketball-reference.com/leagues/NBA_{season}_standings.html",
+    "advanced": "www.basketball-reference.com/leagues/NBA_{season}_advanced.html",
 }
 PER_GAME = {"mp_per_g": "mp", "pts_per_g": "pts", "trb_per_g": "trb", "ast_per_g": "ast",
             "stl_per_g": "stl", "blk_per_g": "blk"}
@@ -108,36 +109,53 @@ def rookies_from_totals(html: str, season: int, final_rookies: pd.DataFrame) -> 
     return rookies[["player_id", "player", "debut", "team_id", "season", *stat_cols, *PER_GAME]]
 
 
-def backfill(season: int) -> pd.DataFrame:
+def build_snapshots(season: int) -> list[pd.DataFrame]:
+    """One feature table per archived week of the season (no predictions yet)."""
     final_rookies = pd.read_csv(config.RAW_DIR / "rookies.csv")
     votes = pd.read_csv(config.RAW_DIR / "roy.csv")
 
     totals_dates = weekly(list_snapshots("totals", season))
-    standings_dates = list_snapshots("standings", season)
-    print(f"{season}: {len(totals_dates)} weekly totals snapshots, {len(standings_dates)} standings snapshots")
+    other_dates = {page: list_snapshots(page, season) for page in ("standings", "advanced")}
+    print(f"{season}: {len(totals_dates)} weekly totals snapshots, "
+          + ", ".join(f"{len(d)} {page}" for page, d in other_dates.items()))
 
-    # model trained only on seasons before the one being backfilled
+    snapshots = []
+    for ts in totals_dates:
+        # closest standings / advanced copies to this date
+        closest = {page: min(dates, key=lambda d: abs((_date(d) - _date(ts)).days)) for page, dates in other_dates.items()}
+        rookies = rookies_from_totals(fetch_archived("totals", season, ts), season, final_rookies)
+        standings = parse_standings(fetch_archived("standings", season, closest["standings"]), season)
+        advanced = parse_advanced(fetch_archived("advanced", season, closest["advanced"]), season)
+
+        snapshot = build_features(build_dataset(rookies, votes[votes["season"] == season], standings, advanced))
+        snapshot["as_of"] = _date(ts).date().isoformat()
+        snapshots.append(snapshot)
+
+        gaps = ", ".join(f"{page} {abs((_date(d) - _date(ts)).days)}d" for page, d in closest.items())
+        print(f"  {snapshot['as_of'].iloc[0]}: {len(snapshot):>3} rookies (closest copies: {gaps})")
+    return snapshots
+
+
+def score_snapshots(snapshots: list[pd.DataFrame], features: list[str] = FEATURES) -> pd.DataFrame:
+    """Ladders for each snapshot from a model trained only on seasons before the snapshot's season."""
+    season = int(snapshots[0]["season"].iloc[0])
     stats = load_stats()
     train = stats[stats["voting_complete"] & (stats["season"] < season)]
     params = load_best_params()
 
     ladders = []
-    for ts in totals_dates:
-        # closest standings copy to this date
-        standings_ts = min(standings_dates, key=lambda s: abs((_date(s) - _date(ts)).days))
-        rookies = rookies_from_totals(fetch_archived("totals", season, ts), season, final_rookies)
-        standings = parse_standings(fetch_archived("standings", season, standings_ts), season)
-
-        snapshot = build_features(build_dataset(rookies, votes[votes["season"] == season], standings))
-        snapshot["prediction"] = fit_predict(params, train, snapshot).clip(min=0)
-        snapshot["as_of"] = _date(ts).date().isoformat()
-        ladder = add_ranks(snapshot, "prediction")[LADDER_COLUMNS]
-        ladders.append(ladder)
-
-        gap = abs((_date(standings_ts) - _date(ts)).days)
-        print(f"  {ladder['as_of'].iloc[0]}: {len(ladder):>3} rookies, #1 {ladder['player'].iloc[0]:<20} "
-              f"(standings from {gap} day{'s' if gap != 1 else ''} away)")
+    for snapshot in snapshots:
+        snapshot = snapshot.copy()
+        snapshot["prediction"] = fit_predict(params, train, snapshot, features).clip(min=0)
+        ladders.append(add_ranks(snapshot, "prediction")[LADDER_COLUMNS])
     return pd.concat(ladders, ignore_index=True)
+
+
+def backfill(season: int) -> pd.DataFrame:
+    ladders = score_snapshots(build_snapshots(season))
+    for as_of, ladder in ladders.groupby("as_of"):
+        print(f"  {as_of}: #1 {ladder['player'].iloc[0]}")
+    return ladders
 
 
 def main(argv=None) -> None:

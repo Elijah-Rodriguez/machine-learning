@@ -22,12 +22,14 @@ URLS = {
     "rookies": "https://www.basketball-reference.com/leagues/NBA_{season}_rookies-season-stats.html",
     "roy": "https://www.basketball-reference.com/awards/awards_{season}.html",
     "standings": "https://www.basketball-reference.com/leagues/NBA_{season}_standings.html",
+    "advanced": "https://www.basketball-reference.com/leagues/NBA_{season}_advanced.html",
 }
 # Keeps the original cache file names so older downloads can be reused.
 FILENAMES = {
     "rookies": "rookie_stats_{season}.html",
     "roy": "roy_{season}.html",
     "standings": "standings_{season}.html",
+    "advanced": "advanced_{season}.html",
 }
 
 

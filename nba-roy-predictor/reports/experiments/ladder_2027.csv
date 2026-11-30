@@ -1,0 +1,233 @@
+feature_set,predicted_rank,player,team_id,g,pts_per_g,prediction
+baseline,1,Yaxel Lendeborg,GSW,20,19.3,0.6799148
+baseline,2,Darius Acuff Jr.,SAC,19,24.8,0.43771392
+baseline,3,Cameron Boozer,MEM,16,16.6,0.2348447
+baseline,4,Darryn Peterson,UTA,21,16.3,0.05253226
+baseline,5,Caleb Wilson,CHI,10,18.9,0.04813372
+baseline,6,Aday Mara,OKC,16,10.0,0.03833577
+baseline,7,Brayden Burries,MIL,21,12.0,0.017224718
+baseline,8,Keaton Wagler,LAC,19,10.5,0.009485169
+baseline,9,Bennett Stirtz,OKC,20,8.1,0.0054979855
+baseline,10,Meleek Thomas,CLE,17,12.8,0.0044741603
+baseline,11,Trevon Brazile,DEN,18,5.5,0.0017495906
+baseline,12,Morez Johnson Jr.,DAL,18,6.3,0.0016430807
+baseline,13,Allen Graves,TOR,19,5.9,0.0015869205
+baseline,14,Emanuel Sharp,SAC,19,4.9,0.0012562281
+baseline,15,Christian Anderson Jr.,CHO,17,6.9,0.0012220537
+baseline,16,Ryan Conwell,MIA,17,7.4,0.0009869593
+baseline,17,Jaron Pierre Jr.,NOP,7,6.1,0.00081826915
+baseline,18,Tobe Awaka,CHI,4,2.0,0.0006101767
+baseline,19,Jaylin Sellers,CHI,7,5.0,0.00053325755
+baseline,20,Nate Ament,MIL,19,6.9,0.00027635004
+baseline,21,AJ Dybantsa,WAS,16,16.7,0.0
+baseline,22,Mikel Brown Jr.,BRK,15,12.3,0.0
+baseline,23,Kingston Flemings,ATL,15,7.3,0.0
+baseline,24,Zuby Ejiofor,ATL,13,4.8,0.0
+baseline,25,Graham Ike,GSW,13,4.5,0.0
+baseline,26,Braden Smith,IND,13,4.4,0.0
+baseline,27,Baba Miller,LAC,15,3.7,0.0
+baseline,28,Labaron Philon Jr.,PHI,15,3.0,0.0
+baseline,29,Bryce Hopkins,DEN,8,4.8,0.0
+baseline,30,Josh Dix,OKC,11,2.9,0.0
+baseline,31,Hannes Steinbach,CHO,8,3.8,0.0
+baseline,32,Koa Peat,PHO,10,2.7,0.0
+baseline,33,Bruce Thornton,HOU,12,2.3,0.0
+baseline,34,Chris Cenac Jr.,BOS,10,2.6,0.0
+baseline,35,Tarris Reed Jr.,SAS,12,2.1,0.0
+baseline,36,Cameron Carr,LAL,8,2.6,0.0
+baseline,37,Sergio de Larrea,DAL,4,5.3,0.0
+baseline,38,Nick Martinelli,LAC,6,2.8,0.0
+baseline,39,Jaden Bradley,TOR,9,1.7,0.0
+baseline,40,Dailyn Swain,CHI,5,2.8,0.0
+baseline,41,Tobi Lawal,DAL,8,1.4,0.0
+baseline,42,Ebuka Okorie,DET,5,2.2,0.0
+baseline,43,Karim López,MEM,7,1.3,0.0
+baseline,44,Ja'Kobi Gillespie,SAS,4,2.0,0.0
+baseline,45,Alex Karaban,SAC,9,0.8,0.0
+baseline,46,Carson Cooper,MEM,3,2.0,0.0
+baseline,47,Alpha Diallo,DEN,5,1.2,0.0
+baseline,48,Tyler Nickel,NYK,2,2.5,0.0
+baseline,49,Malik Dia,NOP,2,2.0,0.0
+baseline,50,Isaiah Evans,MIN,8,0.5,0.0
+baseline,51,Felix Okpara,WAS,3,1.0,0.0
+baseline,52,Tre Donaldson,MIA,3,0.7,0.0
+baseline,53,Bogoljub Markovic,MIL,3,0.7,0.0
+baseline,54,Jonas Aidoo,UTA,1,0.0,0.0
+baseline,55,Jaden Akins,NYK,2,0.0,0.0
+baseline,56,Maliq Brown,SAS,2,0.0,0.0
+baseline,57,Joshua Jefferson,BRK,1,0.0,0.0
+baseline,58,Dillon Mitchell,BOS,1,0.0,0.0
+availability,1,Yaxel Lendeborg,GSW,20,19.3,0.6499506
+availability,2,Darius Acuff Jr.,SAC,19,24.8,0.44192287
+availability,3,Cameron Boozer,MEM,16,16.6,0.31185713
+availability,4,AJ Dybantsa,WAS,16,16.7,0.10886596
+availability,5,Caleb Wilson,CHI,10,18.9,0.08634407
+availability,6,Darryn Peterson,UTA,21,16.3,0.055726863
+availability,7,Aday Mara,OKC,16,10.0,0.024516342
+availability,8,Brayden Burries,MIL,21,12.0,0.006895663
+availability,9,Meleek Thomas,CLE,17,12.8,0.0067639286
+availability,10,Tobe Awaka,CHI,4,2.0,0.0010492248
+availability,11,Bennett Stirtz,OKC,20,8.1,0.0003500933
+availability,12,Mikel Brown Jr.,BRK,15,12.3,0.00026769517
+availability,13,Keaton Wagler,LAC,19,10.5,0.00020453946
+availability,14,Ryan Conwell,MIA,17,7.4,0.0001908853
+availability,15,Christian Anderson Jr.,CHO,17,6.9,0.0001908853
+availability,16,Emanuel Sharp,SAC,19,4.9,0.0001908853
+availability,17,Jaron Pierre Jr.,NOP,7,6.1,0.0001908853
+availability,18,Jaylin Sellers,CHI,7,5.0,0.0001908853
+availability,19,Morez Johnson Jr.,DAL,18,6.3,0.00017223923
+availability,20,Trevon Brazile,DEN,18,5.5,8.9180976e-05
+availability,21,Hannes Steinbach,CHO,8,3.8,8.9180976e-05
+availability,22,Nate Ament,MIL,19,6.9,4.2852243e-05
+availability,23,Allen Graves,TOR,19,5.9,4.2852243e-05
+availability,24,Zuby Ejiofor,ATL,13,4.8,4.2852243e-05
+availability,25,Graham Ike,GSW,13,4.5,4.2852243e-05
+availability,26,Braden Smith,IND,13,4.4,4.2852243e-05
+availability,27,Baba Miller,LAC,15,3.7,4.2852243e-05
+availability,28,Labaron Philon Jr.,PHI,15,3.0,4.2852243e-05
+availability,29,Bryce Hopkins,DEN,8,4.8,4.2852243e-05
+availability,30,Josh Dix,OKC,11,2.9,4.2852243e-05
+availability,31,Koa Peat,PHO,10,2.7,4.2852243e-05
+availability,32,Bruce Thornton,HOU,12,2.3,4.2852243e-05
+availability,33,Chris Cenac Jr.,BOS,10,2.6,4.2852243e-05
+availability,34,Tarris Reed Jr.,SAS,12,2.1,4.2852243e-05
+availability,35,Cameron Carr,LAL,8,2.6,4.2852243e-05
+availability,36,Sergio de Larrea,DAL,4,5.3,4.2852243e-05
+availability,37,Nick Martinelli,LAC,6,2.8,4.2852243e-05
+availability,38,Jaden Bradley,TOR,9,1.7,4.2852243e-05
+availability,39,Dailyn Swain,CHI,5,2.8,4.2852243e-05
+availability,40,Tobi Lawal,DAL,8,1.4,4.2852243e-05
+availability,41,Ebuka Okorie,DET,5,2.2,4.2852243e-05
+availability,42,Karim López,MEM,7,1.3,4.2852243e-05
+availability,43,Ja'Kobi Gillespie,SAS,4,2.0,4.2852243e-05
+availability,44,Alex Karaban,SAC,9,0.8,4.2852243e-05
+availability,45,Carson Cooper,MEM,3,2.0,4.2852243e-05
+availability,46,Alpha Diallo,DEN,5,1.2,4.2852243e-05
+availability,47,Tyler Nickel,NYK,2,2.5,4.2852243e-05
+availability,48,Malik Dia,NOP,2,2.0,4.2852243e-05
+availability,49,Isaiah Evans,MIN,8,0.5,4.2852243e-05
+availability,50,Felix Okpara,WAS,3,1.0,4.2852243e-05
+availability,51,Tre Donaldson,MIA,3,0.7,4.2852243e-05
+availability,52,Bogoljub Markovic,MIL,3,0.7,4.2852243e-05
+availability,53,Jonas Aidoo,UTA,1,0.0,4.2852243e-05
+availability,54,Jaden Akins,NYK,2,0.0,4.2852243e-05
+availability,55,Maliq Brown,SAS,2,0.0,4.2852243e-05
+availability,56,Joshua Jefferson,BRK,1,0.0,4.2852243e-05
+availability,57,Dillon Mitchell,BOS,1,0.0,4.2852243e-05
+availability,58,Kingston Flemings,ATL,15,7.3,0.0
+defense,1,Yaxel Lendeborg,GSW,20,19.3,0.65785146
+defense,2,Darius Acuff Jr.,SAC,19,24.8,0.4531049
+defense,3,Cameron Boozer,MEM,16,16.6,0.30351242
+defense,4,Darryn Peterson,UTA,21,16.3,0.048389576
+defense,5,Caleb Wilson,CHI,10,18.9,0.04109634
+defense,6,Aday Mara,OKC,16,10.0,0.021851871
+defense,7,Meleek Thomas,CLE,17,12.8,0.009529525
+defense,8,Keaton Wagler,LAC,19,10.5,0.008867371
+defense,9,Brayden Burries,MIL,21,12.0,0.007669612
+defense,10,Bennett Stirtz,OKC,20,8.1,0.00353002
+defense,11,Trevon Brazile,DEN,18,5.5,0.0029320826
+defense,12,Allen Graves,TOR,19,5.9,0.001460709
+defense,13,Christian Anderson Jr.,CHO,17,6.9,0.0008717875
+defense,14,Emanuel Sharp,SAC,19,4.9,0.0008570952
+defense,15,Tobe Awaka,CHI,4,2.0,0.0006707682
+defense,16,Morez Johnson Jr.,DAL,18,6.3,0.00036118913
+defense,17,Ryan Conwell,MIA,17,7.4,9.304746e-05
+defense,18,Bryce Hopkins,DEN,8,4.8,6.4404434e-05
+defense,19,Koa Peat,PHO,10,2.7,6.4404434e-05
+defense,20,Nick Martinelli,LAC,6,2.8,6.4404434e-05
+defense,21,Bogoljub Markovic,MIL,3,0.7,6.4404434e-05
+defense,22,Zuby Ejiofor,ATL,13,4.8,3.609673e-06
+defense,23,Graham Ike,GSW,13,4.5,3.609673e-06
+defense,24,Baba Miller,LAC,15,3.7,3.609673e-06
+defense,25,Bruce Thornton,HOU,12,2.3,3.609673e-06
+defense,26,Tarris Reed Jr.,SAS,12,2.1,3.609673e-06
+defense,27,Sergio de Larrea,DAL,4,5.3,3.609673e-06
+defense,28,Jaden Bradley,TOR,9,1.7,3.609673e-06
+defense,29,Karim López,MEM,7,1.3,3.609673e-06
+defense,30,Tyler Nickel,NYK,2,2.5,3.609673e-06
+defense,31,AJ Dybantsa,WAS,16,16.7,0.0
+defense,32,Mikel Brown Jr.,BRK,15,12.3,0.0
+defense,33,Nate Ament,MIL,19,6.9,0.0
+defense,34,Kingston Flemings,ATL,15,7.3,0.0
+defense,35,Braden Smith,IND,13,4.4,0.0
+defense,36,Labaron Philon Jr.,PHI,15,3.0,0.0
+defense,37,Jaron Pierre Jr.,NOP,7,6.1,0.0
+defense,38,Jaylin Sellers,CHI,7,5.0,0.0
+defense,39,Josh Dix,OKC,11,2.9,0.0
+defense,40,Hannes Steinbach,CHO,8,3.8,0.0
+defense,41,Chris Cenac Jr.,BOS,10,2.6,0.0
+defense,42,Cameron Carr,LAL,8,2.6,0.0
+defense,43,Dailyn Swain,CHI,5,2.8,0.0
+defense,44,Tobi Lawal,DAL,8,1.4,0.0
+defense,45,Ebuka Okorie,DET,5,2.2,0.0
+defense,46,Ja'Kobi Gillespie,SAS,4,2.0,0.0
+defense,47,Alex Karaban,SAC,9,0.8,0.0
+defense,48,Carson Cooper,MEM,3,2.0,0.0
+defense,49,Alpha Diallo,DEN,5,1.2,0.0
+defense,50,Malik Dia,NOP,2,2.0,0.0
+defense,51,Isaiah Evans,MIN,8,0.5,0.0
+defense,52,Felix Okpara,WAS,3,1.0,0.0
+defense,53,Tre Donaldson,MIA,3,0.7,0.0
+defense,54,Jonas Aidoo,UTA,1,0.0,0.0
+defense,55,Jaden Akins,NYK,2,0.0,0.0
+defense,56,Maliq Brown,SAS,2,0.0,0.0
+defense,57,Joshua Jefferson,BRK,1,0.0,0.0
+defense,58,Dillon Mitchell,BOS,1,0.0,0.0
+availability_defense,1,Yaxel Lendeborg,GSW,20,19.3,0.6675111
+availability_defense,2,Darius Acuff Jr.,SAC,19,24.8,0.49143454
+availability_defense,3,Cameron Boozer,MEM,16,16.6,0.40312165
+availability_defense,4,Caleb Wilson,CHI,10,18.9,0.06473027
+availability_defense,5,AJ Dybantsa,WAS,16,16.7,0.061777353
+availability_defense,6,Darryn Peterson,UTA,21,16.3,0.031084595
+availability_defense,7,Aday Mara,OKC,16,10.0,0.02322907
+availability_defense,8,Tobe Awaka,CHI,4,2.0,0.0030910654
+availability_defense,9,Meleek Thomas,CLE,17,12.8,0.0010673661
+availability_defense,10,Kingston Flemings,ATL,15,7.3,0.0008201679
+availability_defense,11,Keaton Wagler,LAC,19,10.5,0.00059628504
+availability_defense,12,Trevon Brazile,DEN,18,5.5,0.00039102632
+availability_defense,13,Morez Johnson Jr.,DAL,18,6.3,0.00031744354
+availability_defense,14,Hannes Steinbach,CHO,8,3.8,0.0002092942
+availability_defense,15,Allen Graves,TOR,19,5.9,0.00017081432
+availability_defense,16,Emanuel Sharp,SAC,19,4.9,9.8198805e-05
+availability_defense,17,Zuby Ejiofor,ATL,13,4.8,3.1384003e-05
+availability_defense,18,Graham Ike,GSW,13,4.5,3.1384003e-05
+availability_defense,19,Braden Smith,IND,13,4.4,3.1384003e-05
+availability_defense,20,Labaron Philon Jr.,PHI,15,3.0,3.1384003e-05
+availability_defense,21,Bryce Hopkins,DEN,8,4.8,3.1384003e-05
+availability_defense,22,Josh Dix,OKC,11,2.9,3.1384003e-05
+availability_defense,23,Koa Peat,PHO,10,2.7,3.1384003e-05
+availability_defense,24,Bruce Thornton,HOU,12,2.3,3.1384003e-05
+availability_defense,25,Chris Cenac Jr.,BOS,10,2.6,3.1384003e-05
+availability_defense,26,Tarris Reed Jr.,SAS,12,2.1,3.1384003e-05
+availability_defense,27,Cameron Carr,LAL,8,2.6,3.1384003e-05
+availability_defense,28,Sergio de Larrea,DAL,4,5.3,3.1384003e-05
+availability_defense,29,Jaden Bradley,TOR,9,1.7,3.1384003e-05
+availability_defense,30,Dailyn Swain,CHI,5,2.8,3.1384003e-05
+availability_defense,31,Tobi Lawal,DAL,8,1.4,3.1384003e-05
+availability_defense,32,Ebuka Okorie,DET,5,2.2,3.1384003e-05
+availability_defense,33,Karim López,MEM,7,1.3,3.1384003e-05
+availability_defense,34,Ja'Kobi Gillespie,SAS,4,2.0,3.1384003e-05
+availability_defense,35,Carson Cooper,MEM,3,2.0,3.1384003e-05
+availability_defense,36,Alpha Diallo,DEN,5,1.2,3.1384003e-05
+availability_defense,37,Tyler Nickel,NYK,2,2.5,3.1384003e-05
+availability_defense,38,Malik Dia,NOP,2,2.0,3.1384003e-05
+availability_defense,39,Isaiah Evans,MIN,8,0.5,3.1384003e-05
+availability_defense,40,Felix Okpara,WAS,3,1.0,3.1384003e-05
+availability_defense,41,Tre Donaldson,MIA,3,0.7,3.1384003e-05
+availability_defense,42,Jaden Akins,NYK,2,0.0,3.1384003e-05
+availability_defense,43,Maliq Brown,SAS,2,0.0,3.1384003e-05
+availability_defense,44,Joshua Jefferson,BRK,1,0.0,3.1384003e-05
+availability_defense,45,Dillon Mitchell,BOS,1,0.0,3.1384003e-05
+availability_defense,46,Ryan Conwell,MIA,17,7.4,9.4900115e-06
+availability_defense,47,Jaron Pierre Jr.,NOP,7,6.1,1.0703624e-06
+availability_defense,48,Jaylin Sellers,CHI,7,5.0,1.0703624e-06
+availability_defense,49,Brayden Burries,MIL,21,12.0,0.0
+availability_defense,50,Mikel Brown Jr.,BRK,15,12.3,0.0
+availability_defense,51,Bennett Stirtz,OKC,20,8.1,0.0
+availability_defense,52,Nate Ament,MIL,19,6.9,0.0
+availability_defense,53,Christian Anderson Jr.,CHO,17,6.9,0.0
+availability_defense,54,Baba Miller,LAC,15,3.7,0.0
+availability_defense,55,Nick Martinelli,LAC,6,2.8,0.0
+availability_defense,56,Alex Karaban,SAC,9,0.8,0.0
+availability_defense,57,Bogoljub Markovic,MIL,3,0.7,0.0
+availability_defense,58,Jonas Aidoo,UTA,1,0.0,0.0

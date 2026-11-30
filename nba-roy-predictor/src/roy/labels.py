@@ -36,6 +36,15 @@ GLOSSARY = {
     "mp_per_g_ratio": ("MPG vs class", "MPG divided by the average rookie's MPG that season"),
     "pts_rank": ("PPG rank", "Scoring rank among that season's rookies (1 = leading rookie scorer)"),
     "pts_rank_pct": ("PPG percentile", "Scoring percentile among that season's rookies (1.0 = top)"),
+    "pts_per_team_g": ("PTS per team game", "Total points divided by games the team has played, so missed games count against the player"),
+    "pts_per_team_g_ratio": ("PTS/team G vs class", "Points per team game divided by the rookie-class average that season"),
+    "pts_per_team_g_rank": ("PTS/team G rank", "Rank in points per team game among that season's rookies (1 = top)"),
+    # defense (Basketball-Reference advanced stats)
+    "dbpm": ("DBPM", "Defensive Box Plus/Minus: defensive points per 100 possessions vs an average player (0 = average)"),
+    "dws_per_48": ("DWS/48", "Defensive win shares per 48 minutes"),
+    "stl_pct": ("STL%", "Share of opponent possessions ending in a steal by the player while on court"),
+    "blk_pct": ("BLK%", "Share of opponent two-point shots blocked by the player while on court"),
+    "drb_pct": ("DRB%", "Share of available defensive rebounds the player grabbed while on court"),
     # target and predictions
     "award_share": ("Actual share", "Share of the ROY vote received: points won / maximum possible points"),
     "prediction": ("Predicted share", "Model's estimate of the player's ROY vote share"),
