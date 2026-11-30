@@ -56,7 +56,9 @@ def fetch(kind: str, season: int, scraper=None, force: bool = False) -> Path:
     response.raise_for_status()
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(response.text, encoding="utf-8")
+    # Decode the bytes ourselves: the server omits a charset, so `response.text`
+    # falls back to Latin-1 and turns "Dončić" into "DonÄiÄ".
+    path.write_text(response.content.decode("utf-8", errors="replace"), encoding="utf-8")
     return path
 
 

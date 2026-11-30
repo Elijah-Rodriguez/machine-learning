@@ -22,6 +22,23 @@ TEAM_LINK = re.compile(r"/teams/(\w{3})/\d{4}\.html")
 DEBUT_TEAM = re.compile(r"([A-Z]{3}) (?:@|vs\.) [A-Z]{3}\s*$")
 
 
+MOJIBAKE = re.compile(r"[ÃÄÅÐÑ][\x80-\xbf]")
+
+
+def fix_mojibake(text: str) -> str:
+    """Repair UTF-8 text that was decoded as Latin-1 ("DonÄiÄ" -> "Dončić").
+
+    Older cached award pages were saved this way. Text that is already
+    correct is returned unchanged.
+    """
+    if not MOJIBAKE.search(text):
+        return text
+    try:
+        return text.encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return text
+
+
 def _find_table(soup: BeautifulSoup, table_id: str):
     """Return the table with ``table_id``, including tables BBRef hides in HTML comments."""
     table = soup.find("table", id=table_id)
@@ -51,7 +68,7 @@ def parse_table(html: str, table_id: str) -> pd.DataFrame:
         cells = row.find_all(["th", "td"], attrs={"data-stat": True})
         if not row.find("td"):  # header rows have only <th> cells
             continue
-        record = {cell["data-stat"]: cell.get_text(strip=True) for cell in cells}
+        record = {cell["data-stat"]: fix_mojibake(cell.get_text(strip=True)) for cell in cells}
         for link in row.find_all("a", href=True):
             if m := PLAYER_LINK.search(link["href"]):
                 record.setdefault("player_id", m.group(1))

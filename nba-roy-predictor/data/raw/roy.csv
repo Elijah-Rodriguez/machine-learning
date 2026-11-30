@@ -86,9 +86,9 @@ tinslja01,Jamaal Tinsley,IND,2,2,126,0.016,2002
 stoudam01,Amar'e Stoudemire,PHO,59,458,585,0.783,2003
 mingya01,Yao Ming,HOU,45,405,585,0.692,2003
 butleca01,Caron Butler,MIA,13,179,585,0.306,2003
-ginobma01,Manu GinÃ³bili,SAS,0,5,585,0.009,2003
+ginobma01,Manu Ginóbili,SAS,0,5,585,0.009,2003
 goodedr01,Drew Gooden,TOT,0,3,585,0.005,2003
-hilarne01,NenÃª,DEN,0,2,585,0.003,2003
+hilarne01,Nenê,DEN,0,2,585,0.003,2003
 boozeca01,Carlos Boozer,CLE,0,1,585,0.002,2003
 jamesle01,LeBron James,CLE,78,508,590,0.861,2004
 anthoca01,Carmelo Anthony,DEN,40,430,590,0.729,2004
@@ -140,7 +140,7 @@ gordoer01,Eric Gordon,LAC,0,22,600,0.037,2009
 loveke01,Kevin Love,MIN,0,16,600,0.027,2009
 beaslmi01,Michael Beasley,MIA,0,7,600,0.012,2009
 gasolma01,Marc Gasol,MEM,0,4,600,0.007,2009
-fernaru01,Rudy FernÃ¡ndez,POR,0,3,600,0.005,2009
+fernaru01,Rudy Fernández,POR,0,3,600,0.005,2009
 lopezro01,Robin Lopez,PHO,0,3,600,0.005,2009
 chalmma01,Mario Chalmers,MIA,0,2,600,0.003,2009
 leeco01,Courtney Lee,ORL,0,2,600,0.003,2009
@@ -177,7 +177,7 @@ waitedi01,Dion Waiters,CLE,0,21,605,0.035,2013
 barneha02,Harrison Barnes,GSW,0,8,605,0.013,2013
 copelch01,Chris Copeland,NYK,0,8,605,0.013,2013
 kiddgmi01,Michael Kidd-Gilchrist,CHA,0,3,605,0.005,2013
-valanjo01,Jonas ValanÄiÅ«nas,TOR,0,2,605,0.003,2013
+valanjo01,Jonas Valančiūnas,TOR,0,2,605,0.003,2013
 jenkijo01,John Jenkins,ATL,0,1,605,0.002,2013
 cartemi01,Michael Carter-Williams,PHI,104,569,620,0.918,2014
 oladivi01,Victor Oladipo,ORL,16,364,620,0.587,2014
@@ -189,15 +189,15 @@ adamsst01,Steven Adams,OKC,0,1,620,0.002,2014
 antetgi01,Giannis Antetokounmpo,MIL,0,1,620,0.002,2014
 calatni01,Nick Calathes,MEM,0,1,620,0.002,2014
 wiggian01,Andrew Wiggins,MIN,110,604,650,0.929,2015
-mirotni01,Nikola MirotiÄ,CHI,14,335,650,0.515,2015
+mirotni01,Nikola Mirotić,CHI,14,335,650,0.515,2015
 noelne01,Nerlens Noel,PHI,3,141,650,0.217,2015
 paytoel01,Elfrid Payton,ORL,3,79,650,0.122,2015
 smartma01,Marcus Smart,BOS,0,6,650,0.009,2015
-nurkiju01,Jusuf NurkiÄ,DEN,0,3,650,0.005,2015
+nurkiju01,Jusuf Nurkić,DEN,0,3,650,0.005,2015
 clarkjo01,Jordan Clarkson,LAL,0,2,650,0.003,2015
 townska01,Karl-Anthony Towns,MIN,130,650,650,1.000,2016
-porzikr01,Kristaps PorziÅÄ£is,NYK,0,363,650,0.558,2016
-jokicni01,Nikola JokiÄ,DEN,0,59,650,0.091,2016
+porzikr01,Kristaps Porziņģis,NYK,0,363,650,0.558,2016
+jokicni01,Nikola Jokić,DEN,0,59,650,0.091,2016
 bookede01,Devin Booker,PHO,0,49,650,0.075,2016
 okafoja01,Jahlil Okafor,PHI,0,34,650,0.052,2016
 winslju01,Justise Winslow,MIA,0,7,650,0.011,2016
@@ -205,10 +205,10 @@ mudiaem01,Emmanuel Mudiay,DEN,0,4,650,0.006,2016
 turnemy01,Myles Turner,IND,0,3,650,0.005,2016
 russeda01,D'Angelo Russell,LAL,0,1,650,0.002,2016
 brogdma01,Malcolm Brogdon,MIL,64,414,500,0.828,2017
-saricda01,Dario Å ariÄ,PHI,13,266,500,0.532,2017
+saricda01,Dario Šarić,PHI,13,266,500,0.532,2017
 embiijo01,Joel Embiid,PHI,23,177,500,0.354,2017
 hieldbu01,Buddy Hield,TOT,0,21,500,0.042,2017
-hernawi01,Willy HernangÃ³mez,NYK,0,8,500,0.016,2017
+hernawi01,Willy Hernangómez,NYK,0,8,500,0.016,2017
 murraja01,Jamal Murray,DEN,0,8,500,0.016,2017
 chrisma01,Marquese Chriss,PHO,0,3,500,0.006,2017
 brownja02,Jaylen Brown,BOS,0,1,500,0.002,2017
@@ -219,7 +219,7 @@ mitchdo01,Donovan Mitchell,UTA,11,323,505,0.640,2018
 tatumja01,Jayson Tatum,BOS,0,101,505,0.200,2018
 kuzmaky01,Kyle Kuzma,LAL,0,3,505,0.006,2018
 smithde03,Dennis Smith Jr.,DAL,0,1,505,0.002,2018
-doncilu01,Luka DonÄiÄ,DAL,98,496,500,0.992,2019
+doncilu01,Luka Dončić,DAL,98,496,500,0.992,2019
 youngtr01,Trae Young,ATL,2,301,500,0.602,2019
 aytonde01,Deandre Ayton,PHO,0,66,500,0.132,2019
 jacksja02,Jaren Jackson Jr.,MEM,0,12,500,0.024,2019

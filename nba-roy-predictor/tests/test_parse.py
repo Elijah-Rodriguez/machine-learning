@@ -1,4 +1,21 @@
-from roy.parse import parse_roy_votes, parse_rookies, parse_standings, parse_table
+import pytest
+
+from roy.parse import fix_mojibake, parse_roy_votes, parse_rookies, parse_standings, parse_table
+
+
+@pytest.mark.parametrize("garbled, expected", [
+    ("Luka DonÄ\x8diÄ\x87", "Luka Dončić"),
+    ("Kristaps PorziÅ\x86Ä£is", "Kristaps Porziņģis"),
+    ("Dario Å\xa0ariÄ\x87", "Dario Šarić"),
+    ("NenÃª", "Nenê"),
+])
+def test_fix_mojibake_repairs_latin1_decoded_names(garbled, expected):
+    assert fix_mojibake(garbled) == expected
+
+
+@pytest.mark.parametrize("text", ["Luka Dončić", "Nikola Jović", "Larry Bird", "Oct 22, '25"])
+def test_fix_mojibake_leaves_correct_text_alone(text):
+    assert fix_mojibake(text) == text
 
 ROOKIES_HTML = """
 <table id="rookies">
