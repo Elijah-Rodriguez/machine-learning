@@ -1,0 +1,2 @@
+as_of,season,predicted_winner,actual_winner,top1_hit,top3_hit,winner_pred_rank,ndcg_at_5,spearman,mae_share
+2026-02-27,2026,Cooper Flagg,Cooper Flagg,True,True,1,0.9970122908632315,0.8999999999999998,0.1298982826128602

@@ -1283,33 +1283,63 @@ Memphis Grizzlies,48,34,.585,4.0,121.7,116.9,4.79,MEM,2025
 Dallas Mavericks,39,43,.476,13.0,114.2,115.4,-0.74,DAL,2025
 San Antonio Spurs,34,48,.415,18.0,113.9,116.7,-2.45,SAS,2025
 New Orleans Pelicans,21,61,.256,31.0,109.8,119.3,-8.59,NOP,2025
-Boston Celtics,38,20,.655,—,114.4,107.5,6.20,BOS,2026
-New York Knicks,37,22,.627,1.5,117.1,111.7,5.05,NYK,2026
-Toronto Raptors,34,25,.576,4.5,113.6,111.8,1.82,TOR,2026
-Philadelphia 76ers,33,26,.559,5.5,116.7,115.9,0.50,PHI,2026
-Brooklyn Nets,15,43,.259,23.0,107.0,115.0,-7.79,BRK,2026
-Detroit Pistons,43,14,.754,—,117.4,109.5,7.23,DET,2026
-Cleveland Cavaliers,37,23,.617,7.5,119.5,115.1,4.33,CLE,2026
-Milwaukee Bucks,26,31,.456,17.0,112.4,115.4,-3.02,MIL,2026
-Chicago Bulls,24,36,.400,20.5,115.7,120.5,-4.54,CHI,2026
-Indiana Pacers,15,45,.250,29.5,111.5,119.5,-7.63,IND,2026
-Orlando Magic,31,27,.534,—,115.0,114.6,0.62,ORL,2026
-Miami Heat,31,29,.517,1.0,119.9,117.2,2.81,MIA,2026
-Atlanta Hawks,30,31,.492,2.5,117.1,117.6,-0.49,ATL,2026
-Charlotte Hornets,29,31,.483,3.0,116.2,113.4,2.25,CHO,2026
-Washington Wizards,16,42,.276,15.0,111.9,122.8,-10.80,WAS,2026
-Oklahoma City Thunder,45,15,.750,—,119.4,108.0,10.96,OKC,2026
-Denver Nuggets,37,22,.627,7.5,120.5,115.7,4.07,DEN,2026
-Minnesota Timberwolves,37,23,.617,8.0,119.2,114.7,3.70,MIN,2026
-Portland Trail Blazers,29,31,.483,16.0,115.9,118.2,-1.47,POR,2026
-Utah Jazz,18,41,.305,26.5,118.0,125.9,-7.31,UTA,2026
-Los Angeles Lakers,34,24,.586,—,115.5,115.9,-0.49,LAL,2026
-Phoenix Suns,34,26,.567,1.0,112.1,111.4,1.21,PHO,2026
-Golden State Warriors,31,28,.525,3.5,115.8,113.8,2.21,GSW,2026
-Los Angeles Clippers,27,31,.466,7.0,111.7,112.2,-0.22,LAC,2026
-Sacramento Kings,14,47,.230,21.5,110.4,121.1,-9.66,SAC,2026
-San Antonio Spurs,43,16,.729,—,118.5,111.7,6.62,SAS,2026
-Houston Rockets,37,21,.638,5.5,114.7,109.1,5.20,HOU,2026
-Memphis Grizzlies,21,36,.368,21.0,115.4,118.1,-2.85,MEM,2026
-Dallas Mavericks,21,37,.362,21.5,114.5,117.9,-3.63,DAL,2026
-New Orleans Pelicans,18,42,.300,25.5,115.1,120.3,-4.78,NOP,2026
+Boston Celtics,56,26,.683,—,114.9,107.2,7.37,BOS,2026
+New York Knicks,53,29,.646,3.0,116.5,110.1,6.05,NYK,2026
+Toronto Raptors,46,36,.561,10.0,114.6,111.8,2.75,TOR,2026
+Philadelphia 76ers,45,37,.549,11.0,115.9,116.1,-0.27,PHI,2026
+Brooklyn Nets,20,62,.244,36.0,105.9,115.9,-9.70,BRK,2026
+Detroit Pistons,60,22,.732,—,117.8,109.6,7.53,DET,2026
+Cleveland Cavaliers,52,30,.634,8.0,119.5,115.4,3.78,CLE,2026
+Milwaukee Bucks,32,50,.390,28.0,110.6,116.8,-6.12,MIL,2026
+Chicago Bulls,31,51,.378,29.0,116.3,121.5,-5.09,CHI,2026
+Indiana Pacers,19,63,.232,41.0,112.4,120.4,-7.64,IND,2026
+Atlanta Hawks,46,36,.561,—,118.5,116.0,2.38,ATL,2026
+Orlando Magic,45,37,.549,1.0,115.7,115.1,0.81,ORL,2026
+Charlotte Hornets,44,38,.537,2.0,116.0,111.2,4.48,CHO,2026
+Miami Heat,43,39,.524,3.0,120.9,118.5,2.35,MIA,2026
+Washington Wizards,17,65,.207,29.0,112.9,124.9,-11.62,WAS,2026
+Oklahoma City Thunder,64,18,.780,—,119.0,107.9,11.04,OKC,2026
+Denver Nuggets,54,28,.659,10.0,122.1,116.9,4.97,DEN,2026
+Minnesota Timberwolves,49,33,.598,15.0,118.0,114.6,3.07,MIN,2026
+Portland Trail Blazers,42,40,.512,22.0,115.5,115.8,-0.29,POR,2026
+Utah Jazz,22,60,.268,42.0,117.6,126.0,-8.05,UTA,2026
+Los Angeles Lakers,53,29,.646,—,116.3,114.6,1.68,LAL,2026
+Phoenix Suns,45,37,.549,8.0,112.6,111.1,1.75,PHO,2026
+Los Angeles Clippers,42,40,.512,11.0,113.8,112.6,0.96,LAC,2026
+Golden State Warriors,37,45,.451,16.0,114.6,115.2,-0.34,GSW,2026
+Sacramento Kings,22,60,.268,31.0,111.0,121.0,-9.58,SAC,2026
+San Antonio Spurs,62,20,.756,—,119.8,111.5,8.28,SAS,2026
+Houston Rockets,52,30,.634,10.0,115.2,110.0,4.87,HOU,2026
+New Orleans Pelicans,26,56,.317,36.0,115.5,120.0,-4.26,NOP,2026
+Dallas Mavericks,26,56,.317,36.0,114.1,119.6,-5.33,DAL,2026
+Memphis Grizzlies,25,57,.305,37.0,114.7,120.7,-5.83,MEM,2026
+Philadelphia 76ers,16,5,.762,—,113.8,112.6,-0.33,PHI,2027
+Boston Celtics,12,8,.600,3.5,110.7,103.3,5.36,BOS,2027
+New York Knicks,12,8,.600,3.5,109.3,104.9,3.63,NYK,2027
+Toronto Raptors,8,11,.421,7.0,112.5,110.7,0.62,TOR,2027
+Brooklyn Nets,5,14,.263,10.0,110.6,119.0,-10.30,BRK,2027
+Detroit Pistons,12,7,.632,—,112.2,106.8,3.27,DET,2027
+Cleveland Cavaliers,9,11,.450,3.5,117.5,117.4,-0.72,CLE,2027
+Chicago Bulls,7,12,.368,5.0,115.9,121.7,-6.28,CHI,2027
+Indiana Pacers,6,14,.300,6.5,110.9,115.1,-5.07,IND,2027
+Milwaukee Bucks,3,18,.143,10.0,109.0,119.4,-9.23,MIL,2027
+Atlanta Hawks,13,6,.684,—,115.9,111.8,2.13,ATL,2027
+Miami Heat,12,7,.632,1.0,119.3,118.2,1.10,MIA,2027
+Orlando Magic,9,10,.474,4.0,107.9,110.6,-3.79,ORL,2027
+Washington Wizards,7,13,.350,6.5,109.7,116.2,-7.75,WAS,2027
+Charlotte Hornets,4,14,.222,8.5,101.7,111.1,-11.02,CHO,2027
+Minnesota Timberwolves,15,6,.714,—,115.9,105.8,10.50,MIN,2027
+Portland Trail Blazers,14,6,.700,0.5,116.5,109.5,8.75,POR,2027
+Denver Nuggets,11,7,.611,2.5,115.6,115.2,1.16,DEN,2027
+Oklahoma City Thunder,10,10,.500,4.5,112.9,110.8,2.73,OKC,2027
+Utah Jazz,4,17,.190,11.0,108.0,115.1,-3.41,UTA,2027
+Los Angeles Lakers,16,4,.800,—,117.4,111.2,5.52,LAL,2027
+Golden State Warriors,11,9,.550,5.0,111.0,111.7,1.12,GSW,2027
+Phoenix Suns,9,10,.474,6.5,113.1,114.8,-0.53,PHO,2027
+Los Angeles Clippers,4,15,.211,11.5,109.2,116.1,-5.54,LAC,2027
+Sacramento Kings,2,17,.105,13.5,106.5,119.7,-8.78,SAC,2027
+San Antonio Spurs,17,4,.810,—,116.8,105.5,11.59,SAS,2027
+Houston Rockets,15,5,.750,1.5,118.7,109.1,10.17,HOU,2027
+Memphis Grizzlies,15,6,.714,2.0,118.6,110.2,6.62,MEM,2027
+Dallas Mavericks,12,7,.632,4.0,112.8,111.7,2.35,DAL,2027
+New Orleans Pelicans,6,15,.286,11.0,113.8,121.1,-6.60,NOP,2027

@@ -74,3 +74,6 @@ ppg_leader,2024,Victor Wembanyama,Victor Wembanyama,True,True,1,0.95459498168106
 xgb_tuned,2025,Stephon Castle,Stephon Castle,True,True,1,0.8262094527803491,0.45509797952703834,0.19424015362991484
 xgb_default,2025,Jared McCain,Stephon Castle,False,True,2,0.45490026140518547,0.22754898976351917,0.2291446992540732
 ppg_leader,2025,Jared McCain,Stephon Castle,False,True,2,0.5784764997331419,0.3233590907165799,
+xgb_tuned,2026,Cooper Flagg,Cooper Flagg,True,True,1,0.9426270187595917,0.7999999999999999,0.14919864129982888
+xgb_default,2026,VJ Edgecombe,Cooper Flagg,False,True,2,0.7774526148021907,0.7,0.2269172130215913
+ppg_leader,2026,Cooper Flagg,Cooper Flagg,True,True,1,0.996402335766722,0.8999999999999998,
