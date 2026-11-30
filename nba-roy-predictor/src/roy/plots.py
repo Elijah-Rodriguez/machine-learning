@@ -70,6 +70,16 @@ def ladder_comparison(ladder: pd.DataFrame, top_n: int = 10) -> go.Figure:
     return fig
 
 
+def ladder_trend(history: pd.DataFrame, players: list[str]) -> go.Figure:
+    """Predicted rank of the given players across weekly snapshots of one season."""
+    trend = history[history["player"].isin(players)]
+    fig = px.line(trend, x="as_of", y="predicted_rank", color="player", markers=True,
+                  hover_data=["pts_per_g", "prediction"], template=TEMPLATE, title="Ladder movement by week")
+    fig.update_yaxes(autorange="reversed", title="Predicted rank", dtick=1)
+    fig.update_layout(xaxis_title="Snapshot date", legend_title=None)
+    return fig
+
+
 def tuning_results(results: pd.DataFrame) -> go.Figure:
     """Each tuning candidate's CV score against its learning rate and tree depth."""
     params = results["params"].map(lambda p: json.loads(p) if isinstance(p, str) else p).apply(pd.Series)

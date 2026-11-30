@@ -15,3 +15,4 @@ run_id,stage,model,git_commit,data_hash,metric_top1_hit,metric_top3_hit,metric_w
 20261130-151845,monitor,xgb_tuned,5cfb424-dirty,01c8b82dd7,1.0,1.0,,0.9970122908632315,0.8999999999999998,,{},season 2026 snapshot as of 2026-02-27,,
 20261130-151858,refresh,xgb_tuned,5cfb424-dirty,01c8b82dd7,,,,,,,{},new voting: [2026]; top pick: {2027: 'Yaxel Lendeborg'},,5.0
 20261130-151958,refresh,xgb_tuned,5cfb424-dirty,01c8b82dd7,,,,,,,{},new voting: none; top pick: {2027: 'Yaxel Lendeborg'},,2.0
+20261130-160515,refresh,xgb_tuned,fd09deb-dirty,01c8b82dd7,,,,,,,{},new voting: none; top pick: {2027: 'Yaxel Lendeborg'},,2.0
