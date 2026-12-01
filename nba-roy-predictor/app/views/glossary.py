@@ -31,4 +31,13 @@ st.markdown("""
 - **Holdout seasons**: the most recent finished seasons, kept out of model tuning so they give an unbiased score.
 - **Walk-forward backtest**: each past season is predicted by a model trained only on the seasons before it.
 - **Baseline**: a simple rule to beat. Here, "the rookie with the highest PPG wins".
+- **Chance #1 / Top 3**: the share of 30 models, each trained on a different resample of past seasons,
+  that rank the player first (or in the top 3). A way to show how settled the race is.
+- **Likely share**: the 10th to 90th percentile of those 30 models' predicted shares.
+- **Overfitting**: when a model memorizes the seasons it learned from instead of general patterns, so it
+  scores much better on those seasons than on new ones. Checked by comparing training and validation scores.
+- **Confidence interval (95% range)**: the range a metric would likely fall in with a different set of
+  seasons, found by resampling seasons 2,000 times. Wide ranges mean few seasons to judge by.
+- **Champion**: the model currently in production. A challenger replaces it only if it passes the
+  promotion rule (better ladder quality without picking fewer winners).
 """)

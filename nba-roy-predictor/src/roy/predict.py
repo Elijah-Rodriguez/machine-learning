@@ -17,7 +17,7 @@ import pandas as pd
 from roy import config
 from roy.features import build_features
 from roy.metrics import add_ranks
-from roy.train import MODEL_FILE, production_features
+from roy.train import MODEL_FILE, load_stats, production_features, production_params
 
 HISTORY_FILE = config.PREDICTIONS_DIR / "history.csv"
 LADDER_COLUMNS = ["season", "as_of", "predicted_rank", "player_id", "player", "team_id", "g", "games_pct",
@@ -55,11 +55,37 @@ def save(ladders: list[pd.DataFrame]) -> None:
     history.sort_values(["season", "as_of", "predicted_rank"]).to_csv(HISTORY_FILE, index=False)
 
 
+def uncertainty_file(season: int):
+    return config.PREDICTIONS_DIR / f"uncertainty_{season}.csv"
+
+
+def save_uncertainty(ladders: list[pd.DataFrame]) -> None:
+    """Share range and chance of finishing #1 / top 3 for each open season (30 resampled models)."""
+    from roy.diagnostics import LADDER_MODELS, ladder_uncertainty
+
+    stats = load_stats()
+    for ladder in ladders:
+        season, as_of = int(ladder["season"].iloc[0]), ladder["as_of"].iloc[0]
+        uncertainty = ladder_uncertainty(stats, production_params(), production_features(), season)
+        uncertainty.assign(as_of=as_of).to_csv(uncertainty_file(season), index=False)
+        leader = uncertainty.iloc[0]
+        print(f"{season} uncertainty ({LADDER_MODELS} models): {leader['player']} finishes #1 in "
+              f"{leader['chance_first']:.0%} of them")
+
+
+def run(as_of: str) -> list[pd.DataFrame]:
+    """Today's ladder for every open season, its snapshot history, and its uncertainty."""
+    ladders = predict_open_seasons(as_of)
+    save(ladders)
+    save_uncertainty(ladders)
+    return ladders
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--as-of", default=date.today().isoformat(), help="date of the stats (YYYY-MM-DD)")
     args = parser.parse_args(argv)
-    save(predict_open_seasons(args.as_of))
+    run(args.as_of)
 
 
 if __name__ == "__main__":

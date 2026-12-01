@@ -6,7 +6,8 @@ import pandas as pd
 import streamlit as st
 
 from roy import config
-from roy.predict import HISTORY_FILE
+from roy.diagnostics import DIAGNOSTICS_DIR
+from roy.predict import HISTORY_FILE, uncertainty_file
 from roy.tracking import RUNS_FILE
 from roy.train import CHAMPION_FILE, MODEL_CARD_FILE
 
@@ -45,6 +46,24 @@ def model_card() -> dict:
 @st.cache_data
 def champion() -> dict:
     return json.loads(CHAMPION_FILE.read_text()) if CHAMPION_FILE.exists() else {}
+
+
+@st.cache_data
+def uncertainty(season: int) -> pd.DataFrame:
+    """Share range and chance of finishing #1 for the season's latest ladder."""
+    return _read(uncertainty_file(season))
+
+
+@st.cache_data
+def diagnostics(name: str) -> pd.DataFrame:
+    """A CSV from reports/diagnostics/, e.g. diagnostics("confidence_intervals")."""
+    return _read(DIAGNOSTICS_DIR / f"{name}.csv")
+
+
+@st.cache_data
+def health_checks() -> list[dict]:
+    path = DIAGNOSTICS_DIR / "health_checks.json"
+    return json.loads(path.read_text()) if path.exists() else []
 
 
 def clear() -> None:

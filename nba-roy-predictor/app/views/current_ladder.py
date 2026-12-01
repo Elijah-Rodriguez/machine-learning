@@ -30,23 +30,42 @@ if len(snapshots) > 1:
 else:
     latest["change"] = pd.NA
 
+# uncertainty from 30 models trained on resampled seasons (if it matches this snapshot)
+uncertainty = data.uncertainty(season)
+has_uncertainty = not uncertainty.empty and uncertainty["as_of"].iloc[0] == snapshots[-1]
+if has_uncertainty:
+    latest = latest.merge(uncertainty[["player_id", "share_p10", "share_p90", "chance_first", "chance_top3"]],
+                          on="player_id", how="left")
+    # whole percentages: 30 models can only give multiples of ~3%
+    latest[["chance_first", "chance_top3"]] = (latest[["chance_first", "chance_top3"]] * 100).round()
+    latest["likely_range"] = latest["share_p10"].map("{:.2f}".format) + " – " + latest["share_p90"].map("{:.2f}".format)
+
 # headline numbers
 leader = latest.iloc[0]
 col1, col2, col3 = st.columns(3)
-col1.metric("Projected winner", leader["player"], f"{leader['team_id']} · {leader['pts_per_g']:.1f} PPG", delta_color="off", delta_arrow="off")
-col2.metric("Predicted vote share", f"{leader['prediction']:.2f}",
-            f"{leader['prediction'] - latest.iloc[1]['prediction']:+.2f} vs #2", delta_color="off", delta_arrow="off")
-col3.metric("As of", snapshots[-1], f"{len(snapshots)} weekly snapshot{'s' if len(snapshots) > 1 else ''}", delta_color="off", delta_arrow="off")
+col1.metric("Projected winner", leader["player"], f"{leader['team_id']} · {leader['pts_per_g']:.1f} PPG",
+            delta_color="off", delta_arrow="off")
+if has_uncertainty:
+    col2.metric("Chance of winning", f"{leader['chance_first']:.0f}%",
+                f"predicted share {leader['prediction']:.2f} ({leader['likely_range']})", delta_color="off",
+                delta_arrow="off", help="Share of 30 models, each trained on a different resample of past seasons, "
+                                         "that rank this player #1")
+else:
+    col2.metric("Predicted vote share", f"{leader['prediction']:.2f}",
+                f"{leader['prediction'] - latest.iloc[1]['prediction']:+.2f} vs #2", delta_color="off", delta_arrow="off")
+col3.metric("As of", snapshots[-1], f"{len(snapshots)} weekly snapshot{'s' if len(snapshots) > 1 else ''}",
+            delta_color="off", delta_arrow="off")
 
 # ladder table
 top_n = st.slider("Players shown", 5, 30, 15)
-columns = ["predicted_rank", "change", "player", "team_id", "g", "pts_per_g", "trb_per_g",
-           "ast_per_g", "team_win_pct", "prediction"]
+columns = ["predicted_rank", "change", "player", "team_id", "g", "pts_per_g", "trb_per_g", "ast_per_g",
+           "team_win_pct", "prediction", "likely_range", "chance_first", "chance_top3"]
 if len(snapshots) == 1:
     columns.remove("change")  # nothing to compare against yet
-table = latest.head(top_n)[columns]
+if not has_uncertainty:
+    columns = [c for c in columns if c not in ("likely_range", "chance_first", "chance_top3")]
 st.dataframe(
-    table,
+    latest.head(top_n)[columns],
     hide_index=True,
     width="stretch",
     column_config={
@@ -60,13 +79,26 @@ st.dataframe(
         "ast_per_g": st.column_config.NumberColumn("APG", format="%.1f"),
         "team_win_pct": st.column_config.NumberColumn("Team W%", format="%.3f"),
         "prediction": st.column_config.ProgressColumn("Predicted share", min_value=0, max_value=1, format="%.3f"),
+        "likely_range": st.column_config.TextColumn("Likely share", help="10th to 90th percentile across 30 models"),
+        "chance_first": st.column_config.NumberColumn("Chance #1", format="%d%%",
+                                                      help="Share of 30 models that rank this player #1"),
+        "chance_top3": st.column_config.NumberColumn("Top 3", format="%d%%",
+                                                     help="Share of 30 models that rank this player in the top 3"),
     },
 )
-st.caption("Predicted share estimates each rookie's share of the ROY vote from per-game stats, efficiency "
-           "and team record. Since 2003, voting shares across all rookies add up to about 1.8. "
+st.caption("Predicted share estimates each rookie's share of the ROY vote from per-game stats, efficiency, "
+           "availability and team record (since 2003, shares across all rookies add up to about 1.8). "
            "See the **Glossary** page for what each column means.")
 
+# how sure is the model?
+if has_uncertainty:
+    st.subheader("How sure is the model?")
+    st.caption("Each bar is the range of predicted shares from 30 models trained on different resamples of past "
+               "seasons. Narrow bars that don't overlap mean a clear order; overlapping bars mean a close race.")
+    st.plotly_chart(plots.ladder_uncertainty(uncertainty, season), width="stretch")
+
 # week-by-week movement of today's top 5
+st.subheader("Ladder movement")
 if len(snapshots) > 1:
     st.plotly_chart(plots.ladder_trend(season_history, latest.head(5)["player"].tolist()), width="stretch")
 else:

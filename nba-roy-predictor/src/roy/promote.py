@@ -143,7 +143,7 @@ def main(argv=None) -> None:
             "reasons": reasons,
         }, indent=2))
         print(f"Champion is now '{challenger_config['feature_set']}' (MLflow {REGISTERED_MODEL} v{version})")
-        predict.save(predict.predict_open_seasons(datetime.now().date().isoformat()))
+        predict.run(datetime.now().date().isoformat())
         print("\nRunning overfitting and uncertainty checks on the new champion...")
         diagnostics.main()
 

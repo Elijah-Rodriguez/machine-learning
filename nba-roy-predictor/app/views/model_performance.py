@@ -25,7 +25,8 @@ for col, metric in zip([col1, col2, col3, col4], ["top1_hit", "top3_hit", "ndcg_
     tuned, baseline = holdout.loc["xgb_tuned", metric], holdout.loc["ppg_leader", metric]
     col.metric(label(metric), f"{tuned:.2f}", f"{tuned - baseline:+.2f} vs PPG baseline", help=METRICS[metric][1])
 
-tab_backtest, tab_monitor, tab_model, tab_runs = st.tabs(["Backtest", "In-season monitoring", "Model", "Run history"])
+tab_backtest, tab_health, tab_monitor, tab_model, tab_runs = st.tabs(
+    ["Backtest", "Model health", "In-season monitoring", "Model", "Run history"])
 
 with tab_backtest:
     window = st.radio("Window", ["holdout", "all_backtest"], horizontal=True,
@@ -33,6 +34,55 @@ with tab_backtest:
     st.plotly_chart(plots.metric_summary(summary[summary["window"] == window], title=""), width="stretch")
     st.plotly_chart(plots.winner_rank_by_season(season_scores), width="stretch")
     st.plotly_chart(plots.predicted_vs_actual(data.report("backtest_predictions")), width="stretch")
+
+with tab_health:
+    checks = data.health_checks()
+    if not checks:
+        st.info("No diagnostics yet. Run `python -m roy.diagnostics`.")
+    else:
+        passed = sum(c["status"] == "PASS" for c in checks)
+        st.markdown(f"**{passed} of {len(checks)} health checks passed.** These run after every retrain and promotion "
+                    "to catch overfitting (memorizing past seasons) and results that depend on luck.")
+        st.dataframe(
+            pd.DataFrame(checks).assign(status=lambda d: d["status"].map({"PASS": "✅ PASS", "WARN": "⚠️ WARN"}),
+                                        value=lambda d: d["value"].astype(str)),
+            hide_index=True, width="stretch",
+            column_config={"status": "Status", "check": "Check", "value": "Result", "rule": "Passes when"},
+        )
+
+        st.subheader("Does the model beat the simple rule?")
+        st.caption("Paired comparison with \"the top rookie scorer wins\", season by season over the backtest. "
+                   "\"Better in\" is the share of 2,000 resamples of the seasons where the model scores higher.")
+        versus = data.diagnostics("vs_baseline")
+        if not versus.empty:
+            st.dataframe(
+                versus.assign(metric=versus["metric"].map(label)),
+                hide_index=True, width="stretch",
+                column_config={
+                    "metric": "Metric",
+                    "mean_improvement": st.column_config.NumberColumn("Average gain", format="%+.3f"),
+                    "ci_low": st.column_config.NumberColumn("Range low", format="%+.3f"),
+                    "ci_high": st.column_config.NumberColumn("Range high", format="%+.3f"),
+                    "share_better": st.column_config.NumberColumn("Better in", format="percent"),
+                },
+            )
+            st.caption("The model's edge is ordering the ladder (NDCG@5, Spearman), not picking the winner: "
+                       "its top-1 hit rate is the same as the PPG rule's.")
+
+        ci = data.diagnostics("confidence_intervals")
+        if not ci.empty:
+            st.plotly_chart(plots.confidence_intervals(ci[ci["window"] == "backtest"]), width="stretch")
+
+        st.subheader("Overfitting checks")
+        left, right = st.columns(2)
+        with left:
+            gap = data.diagnostics("train_vs_validation")
+            if not gap.empty:
+                st.plotly_chart(plots.train_vs_validation(gap), width="stretch")
+        with right:
+            curve = data.diagnostics("learning_curve")
+            if not curve.empty:
+                st.plotly_chart(plots.learning_curve(curve, int(curve["trees"].max())), width="stretch")
 
 with tab_monitor:
     st.markdown("Every refresh saves a dated ladder. Once the real voting is published, each snapshot is scored "

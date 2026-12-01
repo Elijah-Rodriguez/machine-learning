@@ -80,8 +80,7 @@ def main() -> int:
         diagnostics.main()
 
     # 4. today's ladder for every season without voting
-    ladders = predict.predict_open_seasons(today)
-    predict.save(ladders)
+    ladders = predict.run(today)
 
     top_picks = {int(ladder["season"].iloc[0]): ladder["player"].iloc[0] for ladder in ladders}
     log_run("refresh", "xgb_tuned", {}, {"pages_downloaded": len(downloaded)},
