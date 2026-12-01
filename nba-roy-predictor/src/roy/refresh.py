@@ -19,7 +19,7 @@ from datetime import date
 
 import pandas as pd
 
-from roy import config, dataset, evaluate, parse, predict, train
+from roy import config, dataset, diagnostics, evaluate, parse, predict, train
 from roy.scrape import BlockedError, fetch_many
 from roy.tracking import log_run
 from roy.validate import DataValidationError, validate
@@ -77,6 +77,7 @@ def main() -> int:
         stats = train.load_stats()
         train.train_final(stats)
         evaluate.main()
+        diagnostics.main()
 
     # 4. today's ladder for every season without voting
     ladders = predict.predict_open_seasons(today)

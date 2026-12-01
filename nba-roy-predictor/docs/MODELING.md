@@ -153,3 +153,35 @@ also passed but scored lower (0.752); defense alone was rejected (0.597). Trade-
 accepted: holdout top-3 drops from 1.00 to 0.80 (2022 Scottie Barnes ranked #5).
 Next: re-tune parameters for the availability set (XGBoost defaults now beat the
 old tuned params on backtest top-1, 0.73 vs 0.62).
+
+## 8. Overfitting and uncertainty checks
+
+`python -m roy.diagnostics` (also runs automatically after a retrain in the weekly
+refresh and after a promotion). Results: `reports/diagnostics/`, charts in
+`reports/figures/diagnostics_*`, and an MLflow run with PASS/WARN health checks.
+
+| Check | What it catches | Rule | Result (availability champion) |
+|---|---|---|---|
+| Train vs validation gap | Memorizing training seasons | NDCG@5 gap <= 0.10 | PASS (0.063) |
+| Fold spread | Results depending on which seasons were held out | std <= 0.05 | PASS (0.012) |
+| Learning curve | Too many / too few trees | validation error bottoms out in the second half | PASS (best at 224 of 300) |
+| Beats the PPG rule | Model not adding value over a simple rule | better in >= 90% of bootstrap resamples (NDCG@5) | PASS (100%) |
+| Seed stability | Results depending on random chance in training | holdout NDCG@5 std <= 0.02 | PASS (0.016) |
+
+Uncertainty (backtest 2001-2026, 95% bootstrap intervals over seasons):
+
+| Metric | Champion | Range | vs PPG rule |
+|---|---|---|---|
+| Top-1 hit rate | 0.62 | 0.42-0.81 | same (0.00) |
+| Top-3 hit rate | 0.92 | 0.81-1.00 | slightly worse (-0.04) |
+| NDCG@5 | 0.92 | 0.88-0.96 | better (+0.07, in 100% of resamples) |
+| Spearman | 0.75 | 0.63-0.84 | better (+0.08, in 98% of resamples) |
+
+What this says: the model is not overfitting, and its advantage over "the top
+rookie scorer wins" is in **ordering the whole ladder**, not in picking the
+winner. Picking the winner is as good as the PPG rule, and the top-1 range
+(42-81%) is wide because there are only 26 seasons.
+
+The current-season ladder also gets a range: 30 models trained on resampled
+seasons give each rookie a 10th-90th percentile share range and a chance of
+finishing #1 (`reports/diagnostics/ladder_uncertainty_<season>.csv`).

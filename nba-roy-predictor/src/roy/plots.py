@@ -171,3 +171,65 @@ def experiment_ladder(ladders: pd.DataFrame, top_n: int = 8) -> go.Figure:
                  template=TEMPLATE, title="2026-27 ladder: predicted share by feature set", height=600)
     fig.update_layout(legend_title=None)
     return fig
+
+
+def train_vs_validation(gap: pd.DataFrame) -> go.Figure:
+    """NDCG@5 on the training seasons vs the held-out seasons for each CV fold."""
+    df = gap.assign(split=gap["split"].str.capitalize(), fold=gap["fold"].map(lambda f: f"Fold {f}"))
+    fig = px.bar(df, x="fold", y="ndcg_at_5", color="split", barmode="group", text_auto=".3f",
+                 color_discrete_map={"Train": "#9db8e8", "Validation": "#2a6fdb"},
+                 labels={"ndcg_at_5": "NDCG@5", "fold": "", "split": ""}, template=TEMPLATE,
+                 title="Overfitting check: training vs validation seasons (a small gap is good)")
+    fig.update_layout(yaxis_range=[0, 1.05], legend_title=None)
+    return fig
+
+
+def learning_curve(curve: pd.DataFrame, n_estimators: int) -> go.Figure:
+    """Error after each tree. Validation error flattening or rising while training error keeps falling = overfitting."""
+    long = curve.melt(id_vars="trees", value_vars=["train_mae", "validation_mae"], var_name="data", value_name="mae")
+    long["data"] = long["data"].map({"train_mae": "Training seasons", "validation_mae": "Validation seasons"})
+    fig = px.line(long, x="trees", y="mae", color="data", template=TEMPLATE,
+                  color_discrete_map={"Training seasons": "#9db8e8", "Validation seasons": "#2a6fdb"},
+                  labels={"trees": "Number of trees", "mae": "Vote-share error (MAE)", "data": ""},
+                  title="Learning curve: error as trees are added")
+    best = curve.loc[curve["validation_mae"].idxmin()]
+    fig.add_vline(x=best["trees"], line_dash="dot", line_color="gray",
+                  annotation_text=f"lowest validation error: {int(best['trees'])} trees")
+    fig.update_layout(legend_title=None)
+    return fig
+
+
+def confidence_intervals(ci: pd.DataFrame) -> go.Figure:
+    """Each metric's average with its 95% bootstrap range, model vs the highest-PPG rule."""
+    df = ci[ci["metric"] != "winner_pred_rank"].assign(
+        metric=lambda d: d["metric"].map(label),
+        model=lambda d: d["model"].map({"champion": "XGBoost (champion)", "ppg_leader": "Highest PPG baseline"}))
+    fig = px.scatter(df, x="mean", y="metric", color="model", error_x=df["ci_high"] - df["mean"],
+                     error_x_minus=df["mean"] - df["ci_low"], template=TEMPLATE,
+                     color_discrete_map={"XGBoost (champion)": "#2a6fdb", "Highest PPG baseline": "#e8833a"},
+                     labels={"mean": "Score (dot = average, bar = 95% range)", "metric": "", "model": ""},
+                     title="Uncertainty: 95% confidence intervals over backtest seasons")
+    fig.update_traces(marker_size=11)
+    # draw the two models side by side so identical scores don't hide each other
+    for i, trace in enumerate(fig.data):
+        trace.offsetgroup = str(i)
+    fig.update_layout(xaxis_range=[0, 1.05], legend_title=None, scattermode="group")
+    return fig
+
+
+def ladder_uncertainty(ladder: pd.DataFrame, season: int, top_n: int = 10) -> go.Figure:
+    """Likely share range (10th-90th percentile) and chance of finishing #1 for the current top N."""
+    top = ladder.head(top_n).iloc[::-1]
+    labels = top["player"] + "  (" + (top["chance_first"] * 100).round().astype(int).astype(str) + "% #1)"
+    fig = go.Figure()
+    fig.add_bar(y=labels, x=top["share_p90"] - top["share_p10"], base=top["share_p10"], orientation="h",
+                marker_color="#c9d8f2", name="Likely range (10th-90th percentile)")
+    fig.add_scatter(y=labels, x=top["share_mean"], mode="markers", marker=dict(color="#2a6fdb", size=10),
+                    name="Average predicted share")
+    fig.update_layout(template=TEMPLATE, height=500, xaxis_title="Predicted vote share",
+                      title=f"{season - 1}-{str(season)[-2:]} ladder uncertainty ({LADDER_MODEL_NOTE})",
+                      legend=dict(orientation="h", y=-0.15))
+    return fig
+
+
+LADDER_MODEL_NOTE = "30 models trained on resampled seasons"

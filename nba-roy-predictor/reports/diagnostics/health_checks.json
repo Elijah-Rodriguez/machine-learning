@@ -1,0 +1,32 @@
+[
+  {
+    "check": "Train vs validation gap (NDCG@5)",
+    "status": "PASS",
+    "value": 0.063,
+    "rule": "gap <= 0.1"
+  },
+  {
+    "check": "Validation spread across folds (NDCG@5 std)",
+    "status": "PASS",
+    "value": 0.012,
+    "rule": "std <= 0.05"
+  },
+  {
+    "check": "Trees vs best validation point",
+    "status": "PASS",
+    "value": "best at 224 of 300",
+    "rule": "validation error bottoms out in the second half of the trees"
+  },
+  {
+    "check": "Beats highest-PPG rule (backtest NDCG@5)",
+    "status": "PASS",
+    "value": 1.0,
+    "rule": "better in >= 90% of resamples"
+  },
+  {
+    "check": "Seed stability (holdout NDCG@5 std)",
+    "status": "PASS",
+    "value": 0.0156,
+    "rule": "std <= 0.02"
+  }
+]

@@ -27,7 +27,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from roy import config, predict
+from roy import config, diagnostics, predict
 from roy.backfill import SNAPSHOT_FEATURES_FILE, load_snapshots, score_snapshots
 from roy.features import FEATURE_SETS
 from roy.metrics import season_metrics, summarize
@@ -144,6 +144,8 @@ def main(argv=None) -> None:
         }, indent=2))
         print(f"Champion is now '{challenger_config['feature_set']}' (MLflow {REGISTERED_MODEL} v{version})")
         predict.save(predict.predict_open_seasons(datetime.now().date().isoformat()))
+        print("\nRunning overfitting and uncertainty checks on the new champion...")
+        diagnostics.main()
 
 
 if __name__ == "__main__":
